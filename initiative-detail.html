@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Initiative Detail – HelpNear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ── Variables ── */
+    :root {
+      --orange:      #FF6B2B;
+      --orange-soft: rgba(255,107,43,0.09);
+      --orange-glow: rgba(255,107,43,0.18);
+      --black:       #0A0A0A;
+      --black-2:     #111111;
+      --black-3:     #1A1A1A;
+      --white:       #FFFFFF;
+      --white-70:    rgba(255,255,255,0.70);
+      --white-40:    rgba(255,255,255,0.40);
+      --border:      rgba(255,255,255,0.08);
+      --nav-h:       70px;
+      --ease:        cubic-bezier(0.22,1,0.36,1);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed;
+      top:0; left:0; right:0;
+      height: var(--nav-h);
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 2rem;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; }
+    .logo span { color: var(--orange); }
+
+    .nav-links { display:flex; align-items:center; gap:0.2rem; }
+    .nav-links a {
+      padding:0.45rem 0.9rem; font-size:0.88rem; color:var(--white-70);
+      border-radius:8px; transition:color 0.2s, background 0.2s;
+    }
+    .nav-links a:hover { color:var(--white); background:rgba(255,255,255,0.07); }
+    .nav-links a.active { color:var(--white); }
+
+    .nav-cta {
+      padding:0.5rem 1.2rem; background:var(--orange); color:var(--white);
+      font-size:0.85rem; font-weight:500; border-radius:50px;
+      transition:background 0.2s, transform 0.2s;
+    }
+    .nav-cta:hover { background:#FF8C5A; transform:translateY(-1px); }
+
+    /* Hamburger */
+    .hamburger {
+      display:none; flex-direction:column; gap:5px;
+      background:none; border:none; cursor:pointer; padding:6px;
+    }
+    .hamburger .bar {
+      display:block; width:22px; height:2px; background:var(--white);
+      border-radius:4px; transition:transform 0.34s var(--ease), opacity 0.22s;
+    }
+    .hamburger.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open .bar:nth-child(2){opacity:0;}
+    .hamburger.open .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+    .mobile-nav {
+      display:none; position:fixed; top:var(--nav-h); left:0; right:0;
+      background:rgba(10,10,10,0.97); backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border); padding:1.5rem 2rem 2rem;
+      transform:translateY(-8px); opacity:0; pointer-events:none;
+      transition:transform 0.3s var(--ease), opacity 0.26s ease; z-index:90;
+    }
+    .mobile-nav.open { transform:translateY(0); opacity:1; pointer-events:all; }
+    .mobile-nav ul { display:flex; flex-direction:column; gap:0.2rem; margin-bottom:1.2rem; }
+    .mobile-nav a {
+      display:flex; align-items:center; gap:0.6rem;
+      padding:0.75rem 1rem; font-size:0.92rem; color:var(--white-70);
+      border-radius:10px; transition:background 0.2s, color 0.2s;
+    }
+    .mobile-nav a i { color:var(--orange); width:16px; text-align:center; }
+    .mobile-nav a:hover { background:rgba(255,255,255,0.07); color:var(--white); }
+    .mobile-cta {
+      display:flex; align-items:center; justify-content:center; gap:0.5rem;
+      width:100%; padding:0.85rem; background:var(--orange); color:var(--white);
+      font-size:0.92rem; font-weight:500; border-radius:50px;
+      transition:background 0.2s;
+    }
+    .mobile-cta:hover { background:#FF8C5A; }
+
+    /* ── Loading & Error States ── */
+    .state-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      gap: 1rem;
+      text-align: center;
+      padding-top: var(--nav-h);
+    }
+
+    .spinner {
+      width: 44px; height: 44px;
+      border: 3px solid var(--border);
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .state-screen p { color: var(--white-40); font-size: 0.95rem; }
+    .state-screen h3 { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:700; }
+
+    /* ── Main detail page ── */
+    #detailPage { display: none; padding-top: var(--nav-h); }
+
+    /* ── Back button ── */
+    .back-bar {
+      padding: 1.5rem 0 0;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--white-40);
+      transition: color 0.2s, gap 0.2s;
+    }
+    .back-btn:hover { color: var(--orange); gap: 0.75rem; }
+    .back-btn i { transition: transform 0.2s; }
+    .back-btn:hover i { transform: translateX(-3px); }
+
+    /* ── Hero band ── */
+    .detail-hero {
+      padding: 2.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background glow */
+    .detail-hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, var(--orange-glow), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Category tag */
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .cat-badge.food        { background:rgba(255,107,43,0.12); color:#FF6B2B; border:1px solid rgba(255,107,43,0.25); }
+    .cat-badge.environment { background:rgba(76,175,130,0.12); color:#4CAF82; border:1px solid rgba(76,175,130,0.25); }
+    .cat-badge.elderly     { background:rgba(74,144,217,0.12); color:#4A90D9; border:1px solid rgba(74,144,217,0.25); }
+    .cat-badge.education   { background:rgba(155,89,182,0.12); color:#9B59B6; border:1px solid rgba(155,89,182,0.25); }
+
+    /* Urgency badge */
+    .urgency-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .urgency-badge.high   { background:rgba(239,68,68,0.12); color:#EF4444; border:1px solid rgba(239,68,68,0.25); }
+    .urgency-badge.medium { background:rgba(245,158,11,0.12); color:#F59E0B; border:1px solid rgba(245,158,11,0.25); }
+    .urgency-badge.low    { background:rgba(34,197,94,0.12);  color:#22C55E; border:1px solid rgba(34,197,94,0.25); }
+
+    .detail-hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 680px;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--white-40);
+    }
+    .meta-item i { color: var(--orange); font-size: 0.8rem; }
+
+    /* Spots left pill */
+    .spots-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255,107,43,0.2);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: var(--orange);
+      font-weight: 500;
+    }
+    .spots-pill .dot {
+      width: 6px; height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: blink 1.8s ease infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    /* ── Body layout ── */
+    .detail-body {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+      padding: 3rem 0 5rem;
+      align-items: start;
+    }
+
+    /* ── Left column ── */
+    .detail-main > section {
+      margin-bottom: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .detail-main > section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--white-40);
+      margin-bottom: 1.1rem;
+    }
+
+    .detail-main p {
+      font-size: 0.97rem;
+      color: var(--white-70);
+      line-height: 1.85;
+    }
+
+    /* Tasks list */
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--black-3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--white-70);
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .task-item:hover { border-color: rgba(255,107,43,0.3); transform: translateX(4px); }
+    .task-item .task-icon {
+      width: 28px; height: 28px;
+      background: var(--orange-soft);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .task-item .task-icon i { color: var(--orange); font-size: 0.75rem; }
+
+    /* Requirements list */
+    .req-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7rem;
+    }
+
+    .req-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1rem;
+      background: var(--black-3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--white-70);
+    }
+    .req-item i { color: #22C55E; font-size: 0.8rem; flex-shrink: 0; }
+
+    /* ── Right sidebar ── */
+    .detail-sidebar {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .sidebar-card {
+      background: var(--black-3);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+    }
+
+    /* Join card */
+    .join-card {
+      border-color: rgba(255,107,43,0.2);
+      background: linear-gradient(135deg, rgba(255,107,43,0.08) 0%, var(--black-3) 60%);
+    }
+
+    .join-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .join-card p {
+      font-size: 0.85rem;
+      color: var(--white-40);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn-join {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.9rem;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 12px;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.3s;
+      box-shadow: 0 4px 20px var(--orange-glow);
+    }
+    .btn-join:hover {
+      background: #FF8C5A;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--orange-glow);
+    }
+
+    /* Organizer card */
+    .organizer-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--white-40);
+      margin-bottom: 1rem;
+    }
+
+    .org-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .org-avatar {
+      width: 42px; height: 42px;
+      background: var(--orange-soft);
+      border: 1px solid rgba(255,107,43,0.2);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .org-info h5 { font-size: 0.9rem; font-weight: 500; }
+    .org-info p  { font-size: 0.78rem; color: var(--white-40); margin-top: 0.15rem; }
+
+    .org-email {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.7rem 0.9rem;
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--white-40);
+      transition: color 0.2s;
+    }
+    .org-email i { color: var(--orange); }
+    .org-email:hover { color: var(--orange); }
+
+    /* Share card */
+    .share-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--white-40);
+      margin-bottom: 1rem;
+    }
+
+    .share-row { display: flex; gap: 0.6rem; }
+    .share-btn {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+      padding: 0.65rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.78rem;
+      color: var(--white-40);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+    .share-btn:hover { background: var(--orange-soft); color: var(--orange); border-color: rgba(255,107,43,0.3); }
+
+    /* More initiatives */
+    .more-section {
+      padding: 0 0 5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .more-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .more-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .more-header a {
+      font-size: 0.85rem;
+      color: var(--orange);
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .more-header a:hover { gap: 0.7rem; }
+
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .mini-card {
+      background: var(--black-3);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      transition: border-color 0.25s, transform 0.25s;
+      cursor: pointer;
+    }
+    .mini-card:hover { border-color: rgba(255,107,43,0.3); transform: translateY(-3px); }
+
+    .mini-card .mini-tag {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.25rem 0.65rem; border-radius: 50px;
+      font-size: 0.7rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .mini-card h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem; font-weight: 700;
+      margin-bottom: 0.4rem; line-height: 1.3;
+    }
+
+    .mini-card p {
+      font-size: 0.78rem; color: var(--white-40); line-height: 1.6;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: var(--black);
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .footer p { font-size: 0.82rem; color: var(--white-40); }
+    .footer span { color: var(--orange); }
+
+    /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .detail-body  { grid-template-columns: 1fr; }
+      .detail-sidebar { position: static; }
+      .req-list     { grid-template-columns: 1fr; }
+      .more-grid    { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-top     { flex-direction: column; gap: 1rem; }
+      .more-grid    { grid-template-columns: 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger    { display: flex; }
+      .mobile-nav   { display: block; }
+    }
+
+    /* ── Fade-in animation ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.6s var(--ease) forwards;
+    }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+    .fd1 { animation-delay: 0.05s; }
+    .fd2 { animation-delay: 0.12s; }
+    .fd3 { animation-delay: 0.20s; }
+    .fd4 { animation-delay: 0.28s; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Help<span>Near</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html" class="active">Explore</a></li>
+        <li><a href="stories.html">Stories</a></li>
+              <li><a href="./ngo-posts.html">NGO Posts</a></li>
+
+        <li><a href="getinvolved.html">Get Involved</a></li>
+      </ul>
+      <a href="getinvolved.html" class="nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+      <li><a href="explore.html"><i class="fa fa-magnifying-glass"></i> Explore</a></li>
+      <li><a href="stories.html"><i class="fa fa-heart"></i> Stories</a></li>
+            <li><a href="./ngo-posts.html"><i class="fa fa-building"></i> NGO Posts</a></li>
+
+      <li><a href="getinvolved.html"><i class="fa fa-pen"></i> Get Involved</a></li>
+    </ul>
+    <a href="getinvolved.html" class="mobile-cta"><i class="fa fa-arrow-right"></i> Join Now</a>
+  </div>
+
+  <!-- ── Loading State ── -->
+  <div class="state-screen" id="loadingState">
+    <div class="spinner"></div>
+    <p>Loading initiative...</p>
+  </div>
+
+  <!-- ── Error State ── -->
+  <div class="state-screen" id="errorState" style="display:none;">
+    <i class="fa fa-circle-exclamation" style="font-size:2.5rem; color:var(--orange);"></i>
+    <h3>Initiative not found</h3>
+    <p>This initiative may have ended or the link is incorrect.</p>
+    <a href="explore.html" style="margin-top:1rem; color:var(--orange); font-size:0.9rem; display:flex; align-items:center; gap:0.4rem;">
+      <i class="fa fa-arrow-left"></i> Back to Explore
+    </a>
+  </div>
+
+  <!-- ── Main Detail Page (shown after load) ── -->
+  <div id="detailPage">
+    <div class="container">
+
+      <!-- Back button -->
+      <div class="back-bar fade-in fd1">
+        <a href="explore.html" class="back-btn">
+          <i class="fa fa-arrow-left"></i> Back to Explore
+        </a>
+      </div>
+
+      <!-- Hero -->
+      <div class="detail-hero fade-in fd2">
+        <div class="hero-top">
+          <div>
+            <div class="hero-badges">
+              <span class="cat-badge" id="catBadge"></span>
+              <span class="urgency-badge" id="urgencyBadge"></span>
+            </div>
+            <h1 id="detailTitle"></h1>
+            <div class="hero-meta">
+              <span class="meta-item"><i class="fa fa-map-marker-alt"></i> <span id="detailLocation"></span></span>
+              <span class="meta-item"><i class="fa fa-calendar"></i> <span id="detailDate"></span></span>
+            </div>
+          </div>
+          <div class="spots-pill" id="spotsPill">
+            <span class="dot"></span>
+            <span id="spotsText"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="detail-body fade-in fd3">
+
+        <!-- Left: Main content -->
+        <div class="detail-main">
+
+          <!-- About -->
+          <section>
+            <p class="section-title">About This Initiative</p>
+            <p id="detailFull"></p>
+          </section>
+
+          <!-- What you'll do -->
+          <section>
+            <p class="section-title">What You'll Do</p>
+            <div class="tasks-list" id="tasksList"></div>
+          </section>
+
+          <!-- Requirements -->
+          <section>
+            <p class="section-title">Who Can Join?</p>
+            <div class="req-list" id="reqList"></div>
+          </section>
+
+        </div>
+
+        <!-- Right: Sidebar -->
+        <div class="detail-sidebar">
+
+          <!-- Join card -->
+          <div class="sidebar-card join-card">
+            <h3>Ready to help?</h3>
+            <p>Fill out our quick form and an organizer will reach out to confirm your spot.</p>
+            <a href="getinvolved.html" class="btn-join" id="joinBtn">
+              <i class="fa fa-heart"></i> Join This Initiative
+            </a>
+          </div>
+
+          <!-- Organizer -->
+          <div class="sidebar-card organizer-card">
+            <h4>Organizer</h4>
+            <div class="org-row">
+              <div class="org-avatar" id="orgAvatar"></div>
+              <div class="org-info">
+                <h5 id="orgName"></h5>
+                <p>Initiative Coordinator</p>
+              </div>
+            </div>
+            <a class="org-email" id="orgEmail" href="#">
+              <i class="fa fa-envelope"></i>
+              <span id="orgEmailText"></span>
+            </a>
+          </div>
+
+          <!-- Share -->
+          <div class="sidebar-card share-card">
+            <h4>Share This Initiative</h4>
+            <div class="share-row">
+              <button class="share-btn" onclick="shareVia('twitter')">
+                <i class="fab fa-twitter"></i> Twitter
+              </button>
+              <button class="share-btn" onclick="shareVia('whatsapp')">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+              </button>
+              <button class="share-btn" onclick="copyLink()">
+                <i class="fa fa-link"></i> Copy
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- More initiatives -->
+    <div class="container">
+      <div class="more-section">
+        <div class="more-header">
+          <h2>More Initiatives</h2>
+          <a href="explore.html">View All <i class="fa fa-arrow-right"></i></a>
+        </div>
+        <div class="more-grid" id="moreGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 HelpNear. Built with <span>♥</span> for communities everywhere.</p>
+    </div>
+  </footer>
+
+
+  <script>
+    // ── Navbar hamburger ────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open', open);
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileNav.classList.remove('open');
+    }));
+    document.addEventListener('click', e => {
+      if (!document.querySelector('.navbar').contains(e.target) && !mobileNav.contains(e.target)) {
+        hamburger.classList.remove('open');
+        mobileNav.classList.remove('open');
+      }
+    });
+
+    // ── Category & urgency config ───────────────────────────────
+    const catConfig = {
+      food:        { label: 'Food Aid',     icon: 'fa-bowl-food' },
+      environment: { label: 'Environment',  icon: 'fa-leaf' },
+      elderly:     { label: 'Elderly Care', icon: 'fa-person-cane' },
+      education:   { label: 'Education',    icon: 'fa-book-open' }
+    };
+
+    const urgencyConfig = {
+      high:   { label: 'High Need',     icon: 'fa-fire' },
+      medium: { label: 'Moderate Need', icon: 'fa-clock' },
+      low:    { label: 'Open Slots',    icon: 'fa-check-circle' }
+    };
+
+    // ── Read ?id= from URL ──────────────────────────────────────
+    const params = new URLSearchParams(window.location.search);
+    const id     = parseInt(params.get('id'));
+
+    // ── Inline data — no server needed ─────────────────────────
+    const ALL_DATA = [
+      { id:1,  category:"food",        urgency:"high",   title:"Weekend Food Drive Downtown",    location:"Central Park Area",             date:"Every Saturday, 9AM–1PM",           spotsLeft:8,
+        fullDescription:"Every Saturday morning, a dedicated team of volunteers gathers at the Central Park Area to collect, sort, and distribute non-perishable food items to families in need. This initiative has been running for over two years and directly supports more than 100 households every single week.",
+        tasks:["Sort and organize donated food items by category","Pack family-sized bags with balanced nutrition","Assist families during the distribution window","Help with setup at 8:30AM and cleanup after 1PM"],
+        requirements:["Anyone aged 14 and above","No prior experience required","2–4 hour time commitment","Comfortable clothing recommended"],
+        organizer:"John D. — Community Food Lead", email:"fooddrive@helpnear.org" },
+      { id:2,  category:"food",        urgency:"medium", title:"Community Kitchen Meals",        location:"Eastside Community Hall",       date:"Every Tuesday & Thursday, 4PM–7PM", spotsLeft:5,
+        fullDescription:"The Community Kitchen runs three evenings a week, preparing and serving hot meals to homeless individuals and low-income families in the Eastside neighborhood. Volunteers work alongside an experienced kitchen coordinator to prepare nutritious meals from donated ingredients.",
+        tasks:["Assist in preparing and cooking meals under kitchen coordinator guidance","Set up tables, chairs, and serving stations before service","Serve food and beverages warmly to guests","Clean up kitchen and dining area after service ends"],
+        requirements:["Ages 16 and above","No cooking experience needed — training provided","3-hour commitment per session","Hair tied back, closed-toe shoes required"],
+        organizer:"Maria S. — Kitchen Coordinator", email:"kitchen@helpnear.org" },
+      { id:3,  category:"food",        urgency:"high",   title:"School Lunch Support Program",   location:"Lincoln Elementary School",     date:"Monday to Friday, 11AM–1PM",        spotsLeft:3,
+        fullDescription:"Too many children arrive at Lincoln Elementary without a packed lunch. This program ensures every student gets a nutritious midday meal regardless of their family's financial situation. Volunteers help prepare, pack, and distribute lunches each weekday.",
+        tasks:["Prepare and assemble packed lunches using donated ingredients","Label and sort lunch bags by classroom","Assist with delivery to classrooms during lunch hour","Track and report daily meal counts to the program coordinator"],
+        requirements:["Ages 18 and above","Background check may be required","2-hour daily commitment","Reliable weekday availability preferred"],
+        organizer:"Priya N. — School Program Lead", email:"schoollunch@helpnear.org" },
+      { id:4,  category:"environment", urgency:"medium", title:"Riverside Park Cleanup",         location:"Riverside Park, Main Entrance", date:"Every Sunday, 8AM–11AM",            spotsLeft:15,
+        fullDescription:"Riverside Park is one of the city's most beloved green spaces — but years of neglect have left it littered and overgrown. Every Sunday morning, a team of volunteers meets at the main entrance to collect waste, remove invasive plants, and restore footpaths.",
+        tasks:["Collect and bag litter across designated park zones","Remove invasive plant species from garden beds","Clear and restore footpaths for public access","Sort collected waste into recyclable and non-recyclable bags"],
+        requirements:["All ages welcome — children must be with an adult","Wear sturdy, closed-toe shoes","Gloves and bags provided on-site","3-hour outdoor commitment"],
+        organizer:"Marcus T. — Environment Lead", email:"cleanup@helpnear.org" },
+      { id:5,  category:"environment", urgency:"low",    title:"Tree Plantation Drive",          location:"Northside Vacant Lots",         date:"Selected Saturdays this Month",     spotsLeft:20,
+        fullDescription:"As part of the city's green initiative, HelpNear is coordinating a major tree plantation drive across multiple vacant lots in the Northside district. The goal is to plant 500 native trees this season, improving air quality and bringing life back to neglected urban spaces.",
+        tasks:["Dig planting holes under supervisor guidance","Plant and secure saplings in designated spots","Water newly planted trees and apply mulch","Label and record each tree's species and location"],
+        requirements:["All ages welcome — children need adult supervision","Tools and saplings fully provided","Wear weather-appropriate clothing","3–5 hour outdoor commitment"],
+        organizer:"Linda G. — Green City Coordinator", email:"trees@helpnear.org" },
+      { id:6,  category:"environment", urgency:"low",    title:"Recycling Awareness Campaign",   location:"City-Wide — Various Areas",     date:"Ongoing — Flexible Scheduling",     spotsLeft:12,
+        fullDescription:"Many residents want to recycle but don't know where to start. This campaign sends trained volunteers door-to-door in underserved neighborhoods to share simple recycling guides and hand out free starter kits.",
+        tasks:["Visit assigned households and introduce the recycling program","Explain recycling categories using provided visual guides","Distribute free recycling starter kits to households","Record participation data for the campaign report"],
+        requirements:["Ages 16 and above","Friendly, communicative personality","Flexible 2–4 hour slots available","Training session provided before first shift"],
+        organizer:"Ahmed K. — Awareness Coordinator", email:"recycling@helpnear.org" },
+      { id:7,  category:"elderly",     urgency:"high",   title:"Senior Companion Program",       location:"Sunset Retirement Home",        date:"Weekends, 10AM–2PM",                spotsLeft:4,
+        fullDescription:"Loneliness among elderly residents is a silent crisis. At Sunset Retirement Home, many residents go days without a meaningful conversation. The Senior Companion Program matches volunteers with residents for weekly visits — sharing stories, playing games, or simply chatting.",
+        tasks:["Spend 1–2 hours in genuine conversation with assigned residents","Play board games, cards, or do puzzles together","Read aloud from books, newspapers, or magazines","Participate in group activities organized by the home"],
+        requirements:["Ages 16 and above","Warm, patient, and empathetic personality","Weekend availability (minimum once a month)","Brief orientation session required"],
+        organizer:"James L.  Elderly Care Coordinator", email:"seniors@helpnear.org" },
+      { id:8,  category:"elderly",     urgency:"medium", title:"Grocery & Errand Assistance",    location:"Westside Neighborhood",         date:"Flexible — Weekdays & Weekends",    spotsLeft:6,
+        fullDescription:"Many elderly residents in the Westside neighborhood can no longer drive or travel independently, making simple errands like grocery shopping and pharmacy visits incredibly difficult. This program pairs volunteers with nearby seniors for weekly errand runs.",
+        tasks:["Assist assigned senior with weekly grocery shopping","Help with pharmacy pickups and prescription management","Accompany seniors to medical or administrative appointments","Report any welfare concerns to the program coordinator"],
+        requirements:["Ages 18 and above","Valid driver's license preferred but not required","Reliable, punctual, and trustworthy","Background check required"],
+        organizer:"Susan B.  Westside Outreach", email:"errands@helpnear.org" },
+      { id:9,  category:"elderly",     urgency:"low",    title:"Tech Help for Seniors",          location:"Community Library, Room 4B",    date:"Every Wednesday, 2PM–5PM",          spotsLeft:9,
+        fullDescription:"For many elderly residents, a smartphone is a gateway to their family  but the learning curve feels impossible alone. This weekly workshop pairs seniors with patient volunteer tech coaches in a relaxed, friendly environment.",
+        tasks:["Teach basics: calls, texts, photos, and settings","Guide seniors through video calling apps like WhatsApp or FaceTime","Help with internet safety and avoiding online scams","Provide one-on-one support during open practice time"],
+        requirements:["Ages 16 and above","Comfortable using a smartphone or tablet","Patient and clear communicator","3-hour weekly commitment"],
+        organizer:"Linda G.  Digital Inclusion Lead", email:"techhelp@helpnear.org" },
+      { id:10, category:"education",   urgency:"high",   title:"After-School Tutoring",          location:"South District Community Centre",date:"Monday to Friday, 3PM–5PM",        spotsLeft:2,
+        fullDescription:"Many children in the South District fall behind in core subjects simply because they don't have access to academic support at home. This after-school tutoring program provides free, one-on-one tutoring in math, reading, and science for students in grades 3 to 8.",
+        tasks:["Tutor 1–3 students in assigned subjects during each session","Review homework and explain concepts in simple terms","Track each student's weekly progress in a shared log","Communicate updates to the program coordinator monthly"],
+        requirements:["Ages 17 and above","Strong understanding of at least one subject","Reliable weekday afternoon availability","Enthusiasm for working with children"],
+        organizer:"Aisha M.  Education Program Lead", email:"tutoring@helpnear.org" },
+      { id:11, category:"education",   urgency:"medium", title:"Book Donation Drive",            location:"City-Wide Drop Points",         date:"Ongoing — This Month",              spotsLeft:11,
+        fullDescription:"Thousands of children in low-income neighborhoods attend schools with nearly empty libraries. This month-long drive collects used books from across the city and distributes them to schools and children's libraries that need them most.",
+        tasks:["Manage assigned donation drop point and collect incoming books","Sort books by age group, condition, and subject","Pack and label boxes for delivery to partner schools","Assist with delivery runs on selected weekends"],
+        requirements:["All ages welcome  under 16s need parental consent","Flexible scheduling choose shifts that suit you","Ability to lift and carry boxes of books","Own transport useful for delivery shifts"],
+        organizer:"David R.  Literacy Drive Coordinator", email:"books@helpnear.org" },
+      { id:12, category:"education",   urgency:"low",    title:"Digital Literacy Workshops",     location:"Public Library, Room B",        date:"Every Saturday, 10AM–1PM",          spotsLeft:7,
+        fullDescription:"In today's world, not knowing how to use a computer is a barrier to employment and daily life. This Saturday workshop teaches basic computer skills to adults who have had little or no digital experience  in a calm, judgment-free environment.",
+        tasks:["Lead or assist in teaching basic computer and internet skills","Help participants set up and use email accounts","Guide sessions on internet safety and recognizing scams","Support participants with job application tools and online forms"],
+        requirements:["Ages 18 and above","Comfortable with computers and the internet","Patient and encouraging teaching style","Saturday morning availability (3 hours)"],
+        organizer:"Sarah K.  Digital Access Lead", email:"digital@helpnear.org" }
+    ];
+
+    // ── Load detail from inline data ────────────────────────────
+    function loadDetail() {
+      const item = ALL_DATA.find(i => i.id === id);
+      if (!item) { showError(); return; }
+
+      renderDetail(item);
+      renderMore(ALL_DATA.filter(i => i.id !== id && i.category === item.category).slice(0, 3));
+
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('detailPage').style.display   = 'block';
+      document.title = `${item.title} – HelpNear`;
+    }
+
+    function showError() {
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('errorState').style.display   = 'flex';
+    }
+
+    // ── Render detail content ────────────────────────────────────
+    function renderDetail(item) {
+      const cat     = catConfig[item.category]     || catConfig.food;
+      const urgency = urgencyConfig[item.urgency]  || urgencyConfig.low;
+
+      // Badges
+      document.getElementById('catBadge').className = `cat-badge ${item.category}`;
+      document.getElementById('catBadge').innerHTML = `<i class="fa ${cat.icon}"></i> ${cat.label}`;
+
+      document.getElementById('urgencyBadge').className = `urgency-badge ${item.urgency}`;
+      document.getElementById('urgencyBadge').innerHTML = `<i class="fa ${urgency.icon}"></i> ${urgency.label}`;
+
+      // Heading & meta
+      document.getElementById('detailTitle').textContent    = item.title;
+      document.getElementById('detailLocation').textContent = item.location;
+      document.getElementById('detailDate').textContent     = item.date;
+
+      // Spots
+      const spotsEl = document.getElementById('spotsText');
+      spotsEl.textContent = item.spotsLeft <= 3
+        ? `Only ${item.spotsLeft} spot${item.spotsLeft === 1 ? '' : 's'} left!`
+        : `${item.spotsLeft} spots available`;
+
+      // Full description
+      document.getElementById('detailFull').textContent = item.fullDescription;
+
+      // Tasks
+      const tasksList = document.getElementById('tasksList');
+      tasksList.innerHTML = item.tasks.map(t => `
+        <div class="task-item">
+          <div class="task-icon"><i class="fa fa-check"></i></div>
+          <span>${t}</span>
+        </div>`).join('');
+
+      // Requirements
+      const reqList = document.getElementById('reqList');
+      reqList.innerHTML = item.requirements.map(r => `
+        <div class="req-item">
+          <i class="fa fa-circle-check"></i> ${r}
+        </div>`).join('');
+
+      // Organizer
+      document.getElementById('orgAvatar').textContent    = item.organizer.charAt(0);
+      document.getElementById('orgName').textContent      = item.organizer;
+      document.getElementById('orgEmailText').textContent = item.email;
+      document.getElementById('orgEmail').href            = `mailto:${item.email}`;
+
+      // Pass initiative title to join form via URL
+      document.getElementById('joinBtn').href =
+        `getinvolved.html?initiative=${encodeURIComponent(item.title)}`;
+    }
+
+    // ── Render "More initiatives" grid ──────────────────────────
+    function renderMore(items) {
+      const grid = document.getElementById('moreGrid');
+
+      // If fewer than 3 same-category, pad with others
+      if (items.length === 0) {
+        grid.closest('.more-section').style.display = 'none';
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const cat = catConfig[item.category] || catConfig.food;
+        return `
+          <div class="mini-card" onclick="location.href='initiative-detail.html?id=${item.id}'">
+            <div class="mini-tag cat-badge ${item.category}">
+              <i class="fa ${cat.icon}"></i> ${cat.label}
+            </div>
+            <h4>${item.title}</h4>
+            <p>${item.description}</p>
+          </div>`;
+      }).join('');
+    }
+
+    // ── Share functions ──────────────────────────────────────────
+    function shareVia(platform) {
+      const url   = encodeURIComponent(window.location.href);
+      const title = encodeURIComponent(document.getElementById('detailTitle').textContent);
+      const links = {
+        twitter:  `https://twitter.com/intent/tweet?text=Check+out+this+community+initiative%3A+${title}&url=${url}`,
+        whatsapp: `https://wa.me/?text=Check+out+this+initiative+on+HelpNear%3A+${title}+${url}`
+      };
+      window.open(links[platform], '_blank');
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const btn = document.querySelector('.share-btn:last-child');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fa fa-check"></i> Copied!';
+        btn.style.color = '#22C55E';
+        setTimeout(() => { btn.innerHTML = orig; btn.style.color = ''; }, 2000);
+      });
+    }
+
+    // ── Start ────────────────────────────────────────────────────
+    loadDetail();
+  </script>
+
+</body>
+</html>

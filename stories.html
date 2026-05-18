@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Impact Stories – HelpNear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --orange:      #FF6B2B;
+      --orange-soft: rgba(255,107,43,0.09);
+      --orange-glow: rgba(255,107,43,0.18);
+      --black:       #0A0A0A;
+      --black-2:     #111111;
+      --black-3:     #1A1A1A;
+      --white:       #FFFFFF;
+      --white-70:    rgba(255,255,255,0.70);
+      --white-40:    rgba(255,255,255,0.40);
+      --white-10:    rgba(255,255,255,0.07);
+      --border:      rgba(255,255,255,0.08);
+      --nav-h:       70px;
+      --ease:        cubic-bezier(0.22,1,0.36,1);
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+    a{text-decoration:none;color:inherit;}
+    ul{list-style:none;}
+    .container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+
+    /* ── Navbar ── */
+    .navbar{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);z-index:100;transition:box-shadow 0.3s;}
+    .navbar.scrolled{box-shadow:0 4px 24px rgba(0,0,0,0.3);}
+    .nav-inner{max-width:1100px;margin:0 auto;padding:0 2rem;height:100%;display:flex;align-items:center;justify-content:space-between;}
+    .logo{font-family:'Syne',sans-serif;font-size:1.45rem;font-weight:800;}
+    .logo span{color:var(--orange);}
+    .nav-links{display:flex;align-items:center;gap:0.2rem;}
+    .nav-links a{padding:0.45rem 0.9rem;font-size:0.88rem;color:var(--white-70);border-radius:8px;transition:color 0.2s,background 0.2s;}
+    .nav-links a:hover{color:var(--white);background:var(--white-10);}
+    .nav-links a.active{color:var(--white);}
+    .nav-cta{padding:0.5rem 1.2rem;background:var(--orange);color:var(--white);font-size:0.85rem;font-weight:500;border-radius:50px;transition:background 0.2s,transform 0.2s;}
+    .nav-cta:hover{background:#FF8C5A;transform:translateY(-1px);}
+    .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
+    .hamburger .bar{display:block;width:22px;height:2px;background:var(--white);border-radius:4px;transition:transform 0.34s var(--ease),opacity 0.22s;}
+    .hamburger.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open .bar:nth-child(2){opacity:0;}
+    .hamburger.open .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-nav{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(10,10,10,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem 2rem;transform:translateY(-8px);opacity:0;pointer-events:none;transition:transform 0.3s var(--ease),opacity 0.26s ease;z-index:90;}
+    .mobile-nav.open{transform:translateY(0);opacity:1;pointer-events:all;}
+    .mobile-nav ul{display:flex;flex-direction:column;gap:0.2rem;margin-bottom:1.2rem;}
+    .mobile-nav a{display:flex;align-items:center;gap:0.6rem;padding:0.75rem 1rem;font-size:0.92rem;color:var(--white-70);border-radius:10px;transition:background 0.2s,color 0.2s;}
+    .mobile-nav a i{color:var(--orange);width:16px;text-align:center;}
+    .mobile-nav a:hover{background:var(--white-10);color:var(--white);}
+    .mobile-cta{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:0.85rem;background:var(--orange);color:var(--white);font-size:0.92rem;font-weight:500;border-radius:50px;transition:background 0.2s;}
+    .mobile-cta:hover{background:#FF8C5A;}
+
+    /* ── Reveal ── */
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease);}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    .d1{transition-delay:0.05s;} .d2{transition-delay:0.13s;} .d3{transition-delay:0.21s;}
+
+    /* ── Page Hero ── */
+    .page-hero{padding:calc(var(--nav-h)+3.5rem) 0 4rem;border-bottom:1px solid var(--border);position:relative;overflow:hidden;text-align:center;}
+    .page-hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,var(--orange-glow),transparent 65%);pointer-events:none;}
+    .page-hero-inner{position:relative;z-index:1;}
+    .tag{display:inline-flex;align-items:center;gap:0.4rem;padding:0.35rem 0.9rem;background:var(--orange-soft);border:1px solid rgba(255,107,43,0.22);color:var(--orange);font-size:0.75rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;border-radius:50px;margin-bottom:1rem;}
+    .page-hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,4.5vw,3.2rem);font-weight:800;line-height:1.1;letter-spacing:-0.02em;margin-bottom:1rem;}
+    .page-hero p{font-size:1rem;color:var(--white-70);max-width:520px;margin:0 auto;line-height:1.75;}
+
+    /* ── Stats strip ── */
+    .stats-strip{padding:2.5rem 0;border-bottom:1px solid var(--border);}
+    .stats-inner{display:flex;align-items:center;justify-content:center;gap:4rem;flex-wrap:wrap;}
+    .stat-item{text-align:center;}
+    .stat-item h3{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--orange);}
+    .stat-item p{font-size:0.78rem;color:var(--white-40);text-transform:uppercase;letter-spacing:0.08em;margin-top:0.2rem;}
+
+    /* ── Featured Story ── */
+    .featured-section{padding:5rem 0;border-bottom:1px solid var(--border);}
+    .featured-label{display:flex;align-items:center;gap:0.5rem;font-size:0.78rem;color:var(--orange);font-weight:500;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1.5rem;}
+    .featured-label i{font-size:0.75rem;}
+    .featured-card{background:var(--black-3);border:1px solid rgba(255,107,43,0.18);border-radius:24px;padding:2.5rem 3rem;display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:start;position:relative;overflow:hidden;}
+    .featured-card::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,var(--orange-glow),transparent 65%);pointer-events:none;}
+    .featured-avatar-col{display:flex;flex-direction:column;align-items:center;gap:1rem;}
+    .featured-avatar{width:80px;height:80px;border-radius:50%;background:var(--orange-soft);border:2px solid rgba(255,107,43,0.3);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--orange);}
+    .featured-cat-badge{display:inline-flex;align-items:center;gap:0.35rem;padding:0.28rem 0.75rem;border-radius:50px;font-size:0.7rem;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;}
+    .featured-cat-badge.environment{background:rgba(76,175,130,0.12);color:#4CAF82;border:1px solid rgba(76,175,130,0.2);}
+    .featured-text{position:relative;z-index:1;}
+    .featured-text blockquote{font-family:'Syne',sans-serif;font-size:clamp(1.3rem,2.5vw,1.75rem);font-weight:700;line-height:1.3;margin-bottom:1.25rem;color:var(--white);}
+    .featured-text blockquote::before{content:'"';font-size:3rem;color:var(--orange);line-height:0;vertical-align:-0.6rem;margin-right:0.2rem;}
+    .featured-text p{font-size:0.95rem;color:var(--white-70);line-height:1.8;margin-bottom:1rem;}
+    .featured-stats{display:flex;gap:2rem;flex-wrap:wrap;margin:1.5rem 0;}
+    .f-stat{text-align:center;}
+    .f-stat strong{display:block;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--orange);}
+    .f-stat span{font-size:0.75rem;color:var(--white-40);text-transform:uppercase;letter-spacing:0.06em;}
+    .featured-author{font-size:0.88rem;color:var(--white-40);font-style:italic;}
+
+    /* ── Stories Grid ── */
+    .stories-section{padding:5rem 0;}
+    .section-header{margin-bottom:3rem;}
+    .section-header h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.4rem);font-weight:800;margin:0.75rem 0 0.5rem;}
+    .section-header p{font-size:0.95rem;color:var(--white-70);}
+
+    .stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+
+    .story-card{background:var(--black-3);border:1px solid var(--border);border-radius:20px;padding:1.75rem;display:flex;flex-direction:column;gap:1.25rem;position:relative;overflow:hidden;transition:border-color 0.28s,transform 0.28s,box-shadow 0.28s;}
+    .story-card:hover{border-color:rgba(255,107,43,0.3);transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,0.3);}
+    .story-card::before{content:'';position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:radial-gradient(circle,var(--orange-glow),transparent 65%);opacity:0;transition:opacity 0.35s;pointer-events:none;}
+    .story-card:hover::before{opacity:1;}
+
+    .story-top{display:flex;align-items:center;gap:0.85rem;}
+    .story-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;flex-shrink:0;}
+    .story-info h4{font-size:0.92rem;font-weight:500;}
+    .story-info p{font-size:0.75rem;color:var(--white-40);margin-top:0.1rem;}
+
+    .story-cat{display:inline-flex;align-items:center;gap:0.35rem;padding:0.25rem 0.7rem;border-radius:50px;font-size:0.7rem;font-weight:500;text-transform:uppercase;letter-spacing:0.05em;}
+    .story-cat.food        {background:rgba(255,107,43,0.12);color:#FF6B2B;border:1px solid rgba(255,107,43,0.2);}
+    .story-cat.environment {background:rgba(76,175,130,0.12);color:#4CAF82;border:1px solid rgba(76,175,130,0.2);}
+    .story-cat.elderly     {background:rgba(74,144,217,0.12);color:#4A90D9;border:1px solid rgba(74,144,217,0.2);}
+    .story-cat.education   {background:rgba(155,89,182,0.12);color:#9B59B6;border:1px solid rgba(155,89,182,0.2);}
+
+    .story-headline{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;line-height:1.35;}
+    .story-body{font-size:0.88rem;color:var(--white-70);line-height:1.75;flex:1;}
+    .story-impact{display:flex;align-items:center;gap:0.5rem;padding:0.75rem;background:rgba(255,255,255,0.04);border-radius:10px;font-size:0.8rem;color:var(--white-40);}
+    .story-impact i{color:var(--orange);}
+    .story-stars{display:flex;gap:3px;}
+    .story-stars i{font-size:0.72rem;color:var(--orange);}
+
+    /* ── Quote Banner ── */
+    .quote-section{padding:5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--black-2);text-align:center;}
+    .quote-inner blockquote{font-family:'Syne',sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;line-height:1.3;max-width:680px;margin:0 auto 1.25rem;color:var(--white);}
+    .quote-inner blockquote span{color:var(--orange);}
+    .quote-inner cite{font-size:0.88rem;color:var(--white-40);font-style:italic;}
+    .quote-icon{font-size:2rem;color:rgba(255,107,43,0.3);margin-bottom:1.5rem;}
+
+    /* ── CTA ── */
+    .cta-section{padding:6rem 0;text-align:center;}
+    .cta-inner{max-width:560px;margin:0 auto;}
+    .cta-inner h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:800;line-height:1.15;margin:0.75rem 0 1rem;}
+    .cta-inner p{font-size:1rem;color:var(--white-70);line-height:1.75;margin-bottom:2rem;}
+    .cta-buttons{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;}
+    .btn-primary{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;background:var(--orange);color:var(--white);font-size:0.95rem;font-weight:500;border-radius:50px;transition:background 0.25s,transform 0.25s,box-shadow 0.3s;box-shadow:0 6px 24px var(--orange-glow);}
+    .btn-primary:hover{background:#FF8C5A;transform:translateY(-2px);box-shadow:0 10px 32px var(--orange-glow);}
+    .btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;border:1px solid var(--border);color:var(--white-70);font-size:0.95rem;border-radius:50px;transition:border-color 0.25s,color 0.25s,background 0.25s;}
+    .btn-ghost:hover{border-color:rgba(255,255,255,0.3);color:var(--white);background:var(--white-10);}
+
+    /* Footer */
+    .footer{background:var(--black);border-top:1px solid var(--border);padding:2rem 0;text-align:center;}
+    .footer p{font-size:0.82rem;color:var(--white-40);}
+    .footer span{color:var(--orange);}
+
+    @media(max-width:900px){
+      .stories-grid{grid-template-columns:repeat(2,1fr);}
+      .featured-card{grid-template-columns:1fr;gap:1.5rem;padding:2rem;}
+      .featured-avatar-col{flex-direction:row;align-items:center;}
+    }
+    @media(max-width:640px){
+      .stories-grid{grid-template-columns:1fr;}
+      .stats-inner{gap:2rem;}
+      .nav-links,.nav-cta{display:none;}
+      .hamburger{display:flex;}
+      .mobile-nav{display:block;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Help<span>Near</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="stories.html" class="active">Stories</a></li>
+        <li><a href="ngo-posts.html">NGO Posts</a></li>
+        <li><a href="getinvolved.html">Get Involved</a></li>
+      </ul>
+      <a href="getinvolved.html" class="nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+      <li><a href="explore.html"><i class="fa fa-magnifying-glass"></i> Explore</a></li>
+      <li><a href="stories.html"><i class="fa fa-heart"></i> Stories</a></li>
+            <li><a href="ngo-posts.html"><i class="fa fa-building"></i> NGO Posts</a></li>
+
+      <li><a href="getinvolved.html"><i class="fa fa-pen"></i> Get Involved</a></li>
+    </ul>
+    <a href="getinvolved.html" class="mobile-cta"><i class="fa fa-arrow-right"></i> Join Now</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="tag"><i class="fa fa-heart"></i> Real People. Real Change.</div>
+      <h1>Impact Stories</h1>
+      <p>Every act of kindness creates a ripple. Read about the volunteers and communities changing live , one initiative at a time.</p>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <div class="stats-strip">
+    <div class="container">
+      <div class="stats-inner">
+        <div class="stat-item reveal"><h3>120+</h3><p>Active Volunteers</p></div>
+        <div class="stat-item reveal d1"><h3>300+</h3><p>Lives Impacted</p></div>
+        <div class="stat-item reveal d2"><h3>40</h3><p>Communities</p></div>
+        <div class="stat-item reveal d3"><h3>7</h3><p>Stories Shared</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Story -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-label reveal"><i class="fa fa-star"></i> Featured Story of the Month</div>
+      <div class="featured-card reveal">
+        <div class="featured-avatar-col">
+          <div class="featured-avatar">M</div>
+          <span class="featured-cat-badge environment"><i class="fa fa-leaf"></i> Environment</span>
+        </div>
+        <div class="featured-text">
+          <blockquote>We turned an abandoned lot into a community garden.</blockquote>
+          <p>Marcus and a team of 30 volunteers transformed a long-neglected empty lot in the Eastside neighborhood into a thriving community garden. Over the course of two months, they cleared over 500kg of debris, laid fresh soil, built raised garden beds, and planted seasonal vegetables now shared freely with local families.</p>
+          <p>"I've lived in this neighborhood for 15 years and that lot was always an eyesore," Marcus recalls. "Now children come here after school, elderly residents grow their own vegetables, and neighbors actually talk to each other. HelpNear helped me find the team I needed to make it happen."</p>
+          <div class="featured-stats">
+            <div class="f-stat"><strong>30</strong><span>Volunteers</span></div>
+            <div class="f-stat"><strong>2 Months</strong><span>Duration</span></div>
+            <div class="f-stat"><strong>500kg</strong><span>Waste Cleared</span></div>
+            <div class="f-stat"><strong>120+</strong><span>Families Benefited</span></div>
+          </div>
+          <p class="featured-author">Marcus T., Environmental Volunteer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stories Grid -->
+  <section class="stories-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag"><i class="fa fa-users"></i> Community Voices</div>
+        <h2>More Stories From the Field</h2>
+        <p>Real volunteers, real moments, real impact.</p>
+      </div>
+
+      <div class="stories-grid">
+
+        <!-- Story 1 -->
+        <div class="story-card reveal d1">
+          <div class="story-top">
+            <div class="story-avatar" style="background:rgba(255,107,43,0.15);color:#FF6B2B;">S</div>
+            <div class="story-info"><h4>Sarah K.</h4><p>Food Aid Volunteer · 6 months</p></div>
+          </div>
+          <span class="story-cat food"><i class="fa fa-bowl-food"></i> Food Aid</span>
+          <div class="story-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <h3 class="story-headline">"I helped feed 50 families in one weekend."</h3>
+          <p class="story-body">Sarah signed up for the Downtown Food Drive after seeing the HelpNear listing. What started as a one-time Saturday turned into a weekly commitment. "I never thought one weekend could make such a difference. The families were so grateful  I couldn't stop coming back."</p>
+          <div class="story-impact"><i class="fa fa-users"></i> 50 families fed &nbsp;·&nbsp; <i class="fa fa-calendar-check"></i> Every Saturday</div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="story-card reveal d2">
+          <div class="story-top">
+            <div class="story-avatar" style="background:rgba(155,89,182,0.15);color:#9B59B6;">A</div>
+            <div class="story-info"><h4>Aisha M.</h4><p>Education Volunteer · 8 months</p></div>
+          </div>
+          <span class="story-cat education"><i class="fa fa-book-open"></i> Education</span>
+          <div class="story-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <h3 class="story-headline">"Watching them go from failing to flourishing."</h3>
+          <p class="story-body">Aisha, a software engineer, began tutoring 12 children through HelpNear's after-school program. "Three of my students went from nearly failing to getting A's. Watching that transformation  knowing you were part of it  is something I can't put into words."</p>
+          <div class="story-impact"><i class="fa fa-child"></i> 12 children tutored &nbsp;·&nbsp; <i class="fa fa-trophy"></i> 3 top improvers</div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="story-card reveal d3">
+          <div class="story-top">
+            <div class="story-avatar" style="background:rgba(74,144,217,0.15);color:#4A90D9;">J</div>
+            <div class="story-info"><h4>James L.</h4><p>Elderly Care Volunteer · 1 year</p></div>
+          </div>
+          <span class="story-cat elderly"><i class="fa fa-person-cane"></i> Elderly Care</span>
+          <div class="story-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <h3 class="story-headline">"Mr. Chen hadn't spoken to anyone in weeks."</h3>
+          <p class="story-body">James joined the Senior Companion Program and was matched with 82-year-old Mr. Chen. "He told me he hadn't had a real conversation in weeks. We started playing chess every Saturday. Now he texts me to confirm our sessions." A simple act of showing up changed everything.</p>
+          <div class="story-impact"><i class="fa fa-heart"></i> 1 senior companion &nbsp;·&nbsp; <i class="fa fa-calendar"></i> Every Saturday</div>
+        </div>
+
+        <!-- Story 4 -->
+        <div class="story-card reveal d1">
+          <div class="story-top">
+            <div class="story-avatar" style="background:rgba(76,175,130,0.15);color:#4CAF82;">P</div>
+            <div class="story-info"><h4>Priya N.</h4><p>Environment Volunteer · 3 months</p></div>
+          </div>
+          <span class="story-cat environment"><i class="fa fa-leaf"></i> Environment</span>
+          <div class="story-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <h3 class="story-headline">"Our school planted 200 trees in one day."</h3>
+          <p class="story-body">Priya organised her entire school  150 students and 20 teachers  for HelpNear's tree plantation drive. "The kids named every tree. We're coming back every year to watch them grow. It's become a school tradition now." Environmental education at its best.</p>
+          <div class="story-impact"><i class="fa fa-tree"></i> 200 trees planted &nbsp;·&nbsp; <i class="fa fa-users"></i> 170 participants</div>
+        </div>
+
+        <!-- Story 5 -->
+        <div class="story-card reveal d2">
+          <div class="story-top">
+            <div class="story-avatar" style="background:rgba(230,126,34,0.15);color:#E67E22;">D</div>
+            <div class="story-info"><h4>David R.</h4><p>Food Aid Volunteer · 5 months</p></div>
+          </div>
+          <span class="story-cat food"><i class="fa fa-bowl-food"></i> Food Aid</span>
+          <div class="story-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <h3 class="story-headline">"The community kitchen became my second family."</h3>
+          <p class="story-body">David, a retired chef, now volunteers at the Community Kitchen three days a week. "I spent 30 years cooking for paying customers. Now I cook for people who truly need it. The gratitude here hits differently. I wish I'd started volunteering years ago."</p>
+          <div class="story-impact"><i class="fa fa-utensils"></i> 300+ meals served &nbsp;·&nbsp; <i class="fa fa-clock"></i> 3 days/week</div>
+        </div>
+
+        <!-- Story 6 -->
+        <div class="story-card reveal d3">
+          <div class="story-top">
+            <div class="story-avatar" style="background:rgba(239,68,68,0.15);color:#EF4444;">L</div>
+            <div class="story-info"><h4>Linda G.</h4><p>Education Volunteer · 4 months</p></div>
+          </div>
+          <span class="story-cat education"><i class="fa fa-book-open"></i> Education</span>
+          <div class="story-stars"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></div>
+          <h3 class="story-headline">"She cried when she video called her granddaughter."</h3>
+          <p class="story-body">Linda runs the Tech Help for Seniors workshop at the local library. "One woman cried when she finally video called her granddaughter who lives abroad. She said it was the first time she'd seen her face in two years. That moment  I'll never forget it."</p>
+          <div class="story-impact"><i class="fa fa-mobile-alt"></i> 40 seniors taught &nbsp;·&nbsp; <i class="fa fa-smile"></i> Countless smiles</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Banner -->
+  <section class="quote-section">
+    <div class="container">
+      <div class="quote-inner reveal">
+        <div class="quote-icon"><i class="fa fa-quote-left"></i></div>
+        <blockquote>"No act of kindness, no matter <span>how small</span>, is ever wasted."</blockquote>
+        <cite> Aesop</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="tag reveal" style="margin:0 auto 0.5rem;">
+          <i class="fa fa-bolt"></i> Your Turn
+        </div>
+        <h2 class="reveal d1">Your story could be<br/><span style="color:var(--orange);">the next one here.</span></h2>
+        <p class="reveal d2">Join hundreds of volunteers already making a real difference. Find a cause that speaks to you and take the first step today.</p>
+        <div class="cta-buttons reveal d3">
+          <a href="explore.html" class="btn-primary">Find a Cause <i class="fa fa-arrow-right"></i></a>
+          <a href="getinvolved.html" class="btn-ghost">Get Involved</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 HelpNear. Built with <span>♥</span> for communities everywhere.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar
+    const navbar=document.getElementById('navbar'),hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>10),{passive:true});
+    hamburger.addEventListener('click',()=>{const o=hamburger.classList.toggle('open');mobileNav.classList.toggle('open',o);});
+    mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');mobileNav.classList.remove('open');}));
+    document.addEventListener('click',e=>{if(!navbar.contains(e.target)&&!mobileNav.contains(e.target)){hamburger.classList.remove('open');mobileNav.classList.remove('open');}});
+
+    // Scroll reveal
+    const revealEls=document.querySelectorAll('.reveal');
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(el=>obs.observe(el));
+  </script>
+</body>
+</html>

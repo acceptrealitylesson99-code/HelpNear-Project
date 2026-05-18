@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Needs – HelpNear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --orange:      #FF6B2B;
+      --orange-soft: rgba(255,107,43,0.09);
+      --orange-glow: rgba(255,107,43,0.18);
+      --black:       #0A0A0A;
+      --black-2:     #111111;
+      --black-3:     #1A1A1A;
+      --white:       #FFFFFF;
+      --white-70:    rgba(255,255,255,0.70);
+      --white-40:    rgba(255,255,255,0.40);
+      --white-10:    rgba(255,255,255,0.07);
+      --border:      rgba(255,255,255,0.08);
+      --nav-h:       70px;
+      --ease:        cubic-bezier(0.22,1,0.36,1);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--black); color:var(--white); overflow-x:hidden; }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+    .container { max-width:1100px; margin:0 auto; padding:0 2rem; }
+
+    /* ── Navbar ── */
+    .navbar {
+      position:fixed; top:0; left:0; right:0; height:var(--nav-h);
+      background:rgba(10,10,10,0.92); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border); z-index:100;
+      transition:box-shadow 0.3s;
+    }
+    .navbar.scrolled { box-shadow:0 4px 24px rgba(0,0,0,0.3); }
+    .nav-inner {
+      max-width:1100px; margin:0 auto; padding:0 2rem;
+      height:100%; display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo { font-family:'Syne',sans-serif; font-size:1.45rem; font-weight:800; }
+    .logo span { color:var(--orange); }
+    .nav-links { display:flex; align-items:center; gap:0.2rem; }
+    .nav-links a { padding:0.45rem 0.9rem; font-size:0.88rem; color:var(--white-70); border-radius:8px; transition:color 0.2s,background 0.2s; }
+    .nav-links a:hover { color:var(--white); background:var(--white-10); }
+    .nav-links a.active { color:var(--white); }
+    .nav-cta { padding:0.5rem 1.2rem; background:var(--orange); color:var(--white); font-size:0.85rem; font-weight:500; border-radius:50px; transition:background 0.2s,transform 0.2s; }
+    .nav-cta:hover { background:#FF8C5A; transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+    .hamburger .bar { display:block; width:22px; height:2px; background:var(--white); border-radius:4px; transition:transform 0.34s var(--ease),opacity 0.22s; }
+    .hamburger.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open .bar:nth-child(2){opacity:0;}
+    .hamburger.open .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-nav { display:none; position:fixed; top:var(--nav-h); left:0; right:0; background:rgba(10,10,10,0.97); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem 2rem 2rem; transform:translateY(-8px); opacity:0; pointer-events:none; transition:transform 0.3s var(--ease),opacity 0.26s ease; z-index:90; }
+    .mobile-nav.open { transform:translateY(0); opacity:1; pointer-events:all; }
+    .mobile-nav ul { display:flex; flex-direction:column; gap:0.2rem; margin-bottom:1.2rem; }
+    .mobile-nav a { display:flex; align-items:center; gap:0.6rem; padding:0.75rem 1rem; font-size:0.92rem; color:var(--white-70); border-radius:10px; transition:background 0.2s,color 0.2s; }
+    .mobile-nav a i { color:var(--orange); width:16px; text-align:center; }
+    .mobile-nav a:hover { background:var(--white-10); color:var(--white); }
+    .mobile-cta { display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; padding:0.85rem; background:var(--orange); color:var(--white); font-size:0.92rem; font-weight:500; border-radius:50px; transition:background 0.2s; }
+    .mobile-cta:hover { background:#FF8C5A; }
+
+    /* ── Page Hero ── */
+    .page-hero { padding:calc(var(--nav-h) + 3.5rem) 0 3.5rem; border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; top:-100px; right:-100px; width:500px; height:500px; background:radial-gradient(circle,var(--orange-glow),transparent 65%); pointer-events:none; }
+    .page-hero-inner { position:relative; z-index:1; }
+    .tag { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.9rem; background:var(--orange-soft); border:1px solid rgba(255,107,43,0.22); color:var(--orange); font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; border-radius:50px; margin-bottom:1rem; }
+    .page-hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2rem,4vw,3rem); font-weight:800; line-height:1.12; letter-spacing:-0.02em; margin-bottom:0.85rem; }
+    .page-hero p { font-size:1rem; color:var(--white-70); max-width:500px; line-height:1.75; }
+
+    /* ── Controls ── */
+    .controls-bar { padding:2rem 0; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:1.25rem; }
+    .search-wrap { position:relative; max-width:520px; }
+    .search-wrap .s-icon { position:absolute; left:1.1rem; top:50%; transform:translateY(-50%); color:var(--white-40); font-size:0.9rem; pointer-events:none; }
+    .search-wrap input { width:100%; padding:0.85rem 2.8rem; background:var(--black-3); border:1px solid var(--border); border-radius:12px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.92rem; outline:none; transition:border-color 0.25s,box-shadow 0.25s; }
+    .search-wrap input::placeholder { color:var(--white-40); }
+    .search-wrap input:focus { border-color:rgba(255,107,43,0.4); box-shadow:0 0 0 3px rgba(255,107,43,0.08); }
+    .clear-btn { position:absolute; right:0.9rem; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--white-40); cursor:pointer; font-size:0.85rem; padding:4px; transition:color 0.2s; }
+    .clear-btn:hover { color:var(--white); }
+    .filters { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+    .filter-btn { display:inline-flex; align-items:center; gap:0.45rem; padding:0.5rem 1.1rem; background:var(--black-3); border:1px solid var(--border); color:var(--white-70); font-family:'DM Sans',sans-serif; font-size:0.85rem; border-radius:50px; cursor:pointer; transition:background 0.22s,color 0.22s,border-color 0.22s,transform 0.22s; }
+    .filter-btn:hover { border-color:rgba(255,107,43,0.3); color:var(--white); transform:translateY(-1px); }
+    .filter-btn.active { background:var(--orange-soft); border-color:rgba(255,107,43,0.4); color:var(--orange); font-weight:500; }
+    .filter-btn i { font-size:0.8rem; }
+
+    /* ── Cards ── */
+    .cards-section { padding:2rem 0 5rem; }
+    .results-info { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.5rem; }
+    .results-info p { font-size:0.88rem; color:var(--white-40); }
+    .results-info strong { color:var(--white); }
+    .cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
+
+    .initiative-card { background:var(--black-3); border:1px solid var(--border); border-radius:18px; padding:1.5rem; display:flex; flex-direction:column; position:relative; overflow:hidden; cursor:pointer; transition:border-color 0.28s,transform 0.28s,box-shadow 0.28s; animation:cardIn 0.5s var(--ease) both; }
+    @keyframes cardIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .initiative-card:hover { border-color:rgba(255,107,43,0.35); transform:translateY(-5px); box-shadow:0 12px 40px rgba(0,0,0,0.35); }
+    .initiative-card::before { content:''; position:absolute; top:-60px; right:-60px; width:160px; height:160px; background:radial-gradient(circle,var(--orange-glow),transparent 65%); opacity:0; transition:opacity 0.35s; pointer-events:none; }
+    .initiative-card:hover::before { opacity:1; }
+
+    .card-cat { display:inline-flex; align-items:center; gap:0.4rem; padding:0.3rem 0.8rem; border-radius:50px; font-size:0.72rem; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:1rem; align-self:flex-start; }
+    .card-cat.food        { background:rgba(255,107,43,0.12); color:#FF6B2B; border:1px solid rgba(255,107,43,0.2); }
+    .card-cat.environment { background:rgba(76,175,130,0.12); color:#4CAF82; border:1px solid rgba(76,175,130,0.2); }
+    .card-cat.elderly     { background:rgba(74,144,217,0.12); color:#4A90D9; border:1px solid rgba(74,144,217,0.2); }
+    .card-cat.education   { background:rgba(155,89,182,0.12); color:#9B59B6; border:1px solid rgba(155,89,182,0.2); }
+
+    .initiative-card h3 { font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; margin-bottom:0.65rem; line-height:1.3; }
+    .card-meta { display:flex; flex-direction:column; gap:0.3rem; margin-bottom:0.9rem; }
+    .card-meta span { display:flex; align-items:center; gap:0.45rem; font-size:0.8rem; color:var(--white-40); }
+    .card-meta i { color:var(--orange); font-size:0.72rem; width:12px; }
+    .card-desc { font-size:0.85rem; color:var(--white-70); line-height:1.7; margin-bottom:1.25rem; flex:1; }
+    .card-footer { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid var(--border); margin-top:auto; }
+
+    .urgency-badge { display:inline-flex; align-items:center; gap:0.35rem; padding:0.28rem 0.7rem; border-radius:50px; font-size:0.7rem; font-weight:500; text-transform:uppercase; letter-spacing:0.05em; }
+    .urgency-badge.high   { background:rgba(239,68,68,0.12); color:#EF4444; border:1px solid rgba(239,68,68,0.2); }
+    .urgency-badge.medium { background:rgba(245,158,11,0.12); color:#F59E0B; border:1px solid rgba(245,158,11,0.2); }
+    .urgency-badge.low    { background:rgba(34,197,94,0.12);  color:#22C55E; border:1px solid rgba(34,197,94,0.2); }
+
+    .card-link { display:inline-flex; align-items:center; gap:0.4rem; padding:0.45rem 1rem; background:var(--orange-soft); border:1px solid rgba(255,107,43,0.2); border-radius:50px; font-size:0.8rem; color:var(--orange); font-weight:500; transition:background 0.22s,border-color 0.22s,gap 0.22s,color 0.22s; }
+    .card-link:hover { background:var(--orange); color:var(--white); border-color:var(--orange); gap:0.65rem; }
+
+    /* No results */
+    .no-results { display:none; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:5rem 0; text-align:center; grid-column:1/-1; }
+    .no-results i { font-size:2.5rem; color:var(--white-40); }
+    .no-results h3 { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; }
+    .no-results p  { font-size:0.88rem; color:var(--white-40); }
+    .no-results button { margin-top:0.5rem; padding:0.6rem 1.4rem; background:var(--orange); color:var(--white); font-size:0.85rem; border-radius:50px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; transition:background 0.2s; }
+    .no-results button:hover { background:#FF8C5A; }
+
+    /* Footer */
+    .footer { background:var(--black); border-top:1px solid var(--border); padding:2rem 0; text-align:center; }
+    .footer p { font-size:0.82rem; color:var(--white-40); }
+    .footer span { color:var(--orange); }
+
+    @media(max-width:900px){ .cards-grid{grid-template-columns:repeat(2,1fr);} }
+    @media(max-width:640px){ .cards-grid{grid-template-columns:1fr;} .nav-links,.nav-cta{display:none;} .hamburger{display:flex;} .mobile-nav{display:block;} }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Help<span>Near</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html" class="active">Explore</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="ngo-posts.html">NGO Posts</a></li>
+        <li><a href="getinvolved.html">Get Involved</a></li>
+      </ul>
+      <a href="getinvolved.html" class="nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+      <li><a href="explore.html"><i class="fa fa-magnifying-glass"></i> Explore</a></li>
+      <li><a href="stories.html"><i class="fa fa-heart"></i> Stories</a></li>
+            <li><a href="./ngo-posts.html"><i class="fa fa-building"></i> NGO Posts</a></li>
+
+      <li><a href="getinvolved.html"><i class="fa fa-pen"></i> Get Involved</a></li>
+    </ul>
+    <a href="getinvolved.html" class="mobile-cta"><i class="fa fa-arrow-right"></i> Join Now</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="container page-hero-inner">
+      <div class="tag"><i class="fa fa-magnifying-glass"></i> Browse & Discover</div>
+      <h1>Explore Community<br/>Needs Near You</h1>
+      <p>Find local initiatives across food, environment, elderly care, and education. Search, filter, and find your cause in seconds.</p>
+    </div>
+  </section>
+
+  <div class="controls-bar">
+    <div class="container">
+      <div class="search-wrap">
+        <i class="fa fa-magnifying-glass s-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search by title, location, or description…"/>
+        <button class="clear-btn" id="clearBtn"><i class="fa fa-times"></i></button>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all"         onclick="setFilter(this,'all')"><i class="fa fa-th-large"></i> All</button>
+        <button class="filter-btn"        data-filter="food"        onclick="setFilter(this,'food')"><i class="fa fa-bowl-food"></i> Food Aid</button>
+        <button class="filter-btn"        data-filter="environment" onclick="setFilter(this,'environment')"><i class="fa fa-leaf"></i> Environment</button>
+        <button class="filter-btn"        data-filter="elderly"     onclick="setFilter(this,'elderly')"><i class="fa fa-person-cane"></i> Elderly Care</button>
+        <button class="filter-btn"        data-filter="education"   onclick="setFilter(this,'education')"><i class="fa fa-book-open"></i> Education</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="cards-section">
+    <div class="container">
+      <div class="results-info">
+        <p>Showing <strong id="countNum">0</strong> initiatives</p>
+      </div>
+      <div class="cards-grid" id="cardsGrid">
+        <div class="no-results" id="noResults">
+          <i class="fa fa-magnifying-glass"></i>
+          <h3>No initiatives found</h3>
+          <p>Try a different keyword or reset the filters.</p>
+          <button onclick="resetAll()">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 HelpNear. Built with <span>♥</span> for communities everywhere.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navbar=document.getElementById('navbar'),hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>10),{passive:true});
+    hamburger.addEventListener('click',()=>{const o=hamburger.classList.toggle('open');mobileNav.classList.toggle('open',o);});
+    mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');mobileNav.classList.remove('open');}));
+    document.addEventListener('click',e=>{if(!navbar.contains(e.target)&&!mobileNav.contains(e.target)){hamburger.classList.remove('open');mobileNav.classList.remove('open');}});
+
+    const catConfig={food:{label:'Food Aid',icon:'fa-bowl-food'},environment:{label:'Environment',icon:'fa-leaf'},elderly:{label:'Elderly Care',icon:'fa-person-cane'},education:{label:'Education',icon:'fa-book-open'}};
+    const urgencyConfig={high:{label:'High Need',icon:'fa-fire'},medium:{label:'Moderate Need',icon:'fa-clock'},low:{label:'Open Slots',icon:'fa-check-circle'}};
+
+    // ── Inline data — works without a server ──────────────────
+    const INITIATIVES = [
+      { id:1,  category:"food",        urgency:"high",   title:"Weekend Food Drive Downtown",    location:"Central Park Area",            date:"Every Saturday, 9AM–1PM",          description:"Help collect and distribute non-perishable food items to over 100 families each weekend." },
+      { id:2,  category:"food",        urgency:"medium", title:"Community Kitchen Meals",        location:"Eastside Community Hall",      date:"Every Tuesday & Thursday, 4PM–7PM",description:"Cook and serve warm meals to homeless individuals and low-income families." },
+      { id:3,  category:"food",        urgency:"high",   title:"School Lunch Support Program",   location:"Lincoln Elementary School",    date:"Monday to Friday, 11AM–1PM",       description:"Ensure no child goes hungry at school by preparing and delivering packed lunches." },
+      { id:4,  category:"environment", urgency:"medium", title:"Riverside Park Cleanup",         location:"Riverside Park, Main Entrance",date:"Every Sunday, 8AM–11AM",           description:"Join our crew collecting litter and restoring the natural beauty of Riverside Park." },
+      { id:5,  category:"environment", urgency:"low",    title:"Tree Plantation Drive",          location:"Northside Vacant Lots",        date:"Selected Saturdays this Month",    description:"Help us plant 500 trees across the city. Tools and saplings provided." },
+      { id:6,  category:"environment", urgency:"low",    title:"Recycling Awareness Campaign",   location:"City-Wide — Various Areas",    date:"Ongoing — Flexible Scheduling",    description:"Go door-to-door educating neighbors about recycling and distribute free starter kits." },
+      { id:7,  category:"elderly",     urgency:"high",   title:"Senior Companion Program",       location:"Sunset Retirement Home",       date:"Weekends, 10AM–2PM",               description:"Spend a few hours chatting and playing games with seniors who need companionship." },
+      { id:8,  category:"elderly",     urgency:"medium", title:"Grocery & Errand Assistance",    location:"Westside Neighborhood",        date:"Flexible — Weekdays & Weekends",   description:"Help elderly residents with grocery shopping and essential errands." },
+      { id:9,  category:"elderly",     urgency:"low",    title:"Tech Help for Seniors",          location:"Community Library, Room 4B",   date:"Every Wednesday, 2PM–5PM",         description:"Teach seniors how to use smartphones and video call their families." },
+      { id:10, category:"education",   urgency:"high",   title:"After-School Tutoring",          location:"South District Community Centre",date:"Monday to Friday, 3PM–5PM",      description:"Help students in grades 3–8 with math, reading, and science after school." },
+      { id:11, category:"education",   urgency:"medium", title:"Book Donation Drive",            location:"City-Wide Drop Points",        date:"Ongoing — This Month",             description:"Collect and sort used books for distribution to schools in low-income neighborhoods." },
+      { id:12, category:"education",   urgency:"low",    title:"Digital Literacy Workshops",     location:"Public Library, Room B",       date:"Every Saturday, 10AM–1PM",         description:"Teach basic computer skills and internet safety to adults who lack digital access." }
+    ];
+
+    let allData = INITIATIVES;
+    let activeFilter = 'all';
+
+    function loadData(){
+      const cat = new URLSearchParams(window.location.search).get('cat');
+      if(cat){
+        const btn = document.querySelector(`[data-filter="${cat}"]`);
+        if(btn){
+          activeFilter = cat;
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+      }
+      renderCards(filterLogic());
+    }
+
+    function filterLogic(){
+      const q=document.getElementById('searchInput').value.toLowerCase().trim();
+      return allData.filter(item=>{
+        const matchCat=activeFilter==='all'||item.category===activeFilter;
+        const matchQ=!q||item.title.toLowerCase().includes(q)||item.location.toLowerCase().includes(q)||item.description.toLowerCase().includes(q);
+        return matchCat&&matchQ;
+      });
+    }
+
+    function renderCards(list){
+      const grid=document.getElementById('cardsGrid'),noRes=document.getElementById('noResults'),countEl=document.getElementById('countNum');
+      countEl.textContent=list.length;
+      if(list.length===0){grid.innerHTML='';grid.appendChild(noRes);noRes.style.display='flex';return;}
+      noRes.style.display='none';
+      grid.innerHTML=list.map((item,i)=>{
+        const cat=catConfig[item.category]||catConfig.food;
+        const urg=urgencyConfig[item.urgency]||urgencyConfig.low;
+        return `<div class="initiative-card" style="animation-delay:${i*0.06}s" onclick="location.href='initiative-detail.html?id=${item.id}'">
+          <span class="card-cat ${item.category}"><i class="fa ${cat.icon}"></i> ${cat.label}</span>
+          <h3>${item.title}</h3>
+          <div class="card-meta">
+            <span><i class="fa fa-map-marker-alt"></i>${item.location}</span>
+            <span><i class="fa fa-calendar"></i>${item.date}</span>
+          </div>
+          <p class="card-desc">${item.description}</p>
+          <div class="card-footer">
+            <span class="urgency-badge ${item.urgency}"><i class="fa ${urg.icon}"></i>${urg.label}</span>
+            <a class="card-link" href="initiative-detail.html?id=${item.id}" onclick="event.stopPropagation()">Learn More <i class="fa fa-arrow-right"></i></a>
+          </div>
+        </div>`;
+      }).join('');
+      grid.appendChild(noRes);
+    }
+
+    function setFilter(btn,filter){activeFilter=filter;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderCards(filterLogic());}
+    function resetAll(){document.getElementById('searchInput').value='';activeFilter='all';document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));document.querySelector('[data-filter="all"]').classList.add('active');renderCards(filterLogic());}
+    document.getElementById('searchInput').addEventListener('input',()=>renderCards(filterLogic()));
+    document.getElementById('clearBtn').addEventListener('click',()=>{document.getElementById('searchInput').value='';renderCards(filterLogic());});
+    loadData();
+  </script>
+</body>
+</html>

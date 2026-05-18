@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Get Involved – HelpNear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Bootstrap 5 for form validation -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+
+  <style>
+    /* ============================================================
+       VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --orange:       #FF6B2B;
+      --orange-light: #FF8C5A;
+      --orange-soft:  rgba(255,107,43,0.09);
+      --orange-glow:  rgba(255,107,43,0.18);
+      --black:        #0A0A0A;
+      --black-2:      #111111;
+      --black-3:      #1A1A1A;
+      --black-4:      #222222;
+      --white:        #FFFFFF;
+      --white-70:     rgba(255,255,255,0.70);
+      --white-40:     rgba(255,255,255,0.40);
+      --white-10:     rgba(255,255,255,0.07);
+      --border:       rgba(255,255,255,0.08);
+      --green:        #22C55E;
+      --nav-h:        70px;
+      --ease:         cubic-bezier(0.22,1,0.36,1);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+    .container-custom { max-width:1100px; margin:0 auto; padding:0 2rem; }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar-custom {
+      position:fixed; top:0; left:0; right:0; height:var(--nav-h);
+      background:rgba(10,10,10,0.92); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border); z-index:100;
+      transition:box-shadow 0.3s;
+    }
+    .navbar-custom.scrolled { box-shadow:0 4px 24px rgba(0,0,0,0.3); }
+    .nav-inner {
+      max-width:1100px; margin:0 auto; padding:0 2rem;
+      height:100%; display:flex; align-items:center; justify-content:space-between;
+    }
+    .logo { font-family:'Syne',sans-serif; font-size:1.45rem; font-weight:800; }
+    .logo span { color:var(--orange); }
+    .nav-links { display:flex; align-items:center; gap:0.2rem; }
+    .nav-links a { padding:0.45rem 0.9rem; font-size:0.88rem; color:var(--white-70); border-radius:8px; transition:color 0.2s,background 0.2s; }
+    .nav-links a:hover { color:var(--white); background:var(--white-10); }
+    .nav-links a.active { color:var(--white); }
+    .nav-cta { padding:0.5rem 1.2rem; background:var(--orange); color:var(--white); font-size:0.85rem; font-weight:500; border-radius:50px; transition:background 0.2s,transform 0.2s; }
+    .nav-cta:hover { background:var(--orange-light); transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+    .hamburger .bar { display:block; width:22px; height:2px; background:var(--white); border-radius:4px; transition:transform 0.34s var(--ease),opacity 0.22s; }
+    .hamburger.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open .bar:nth-child(2){opacity:0;}
+    .hamburger.open .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-nav { display:none; position:fixed; top:var(--nav-h); left:0; right:0; background:rgba(10,10,10,0.97); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem 2rem 2rem; transform:translateY(-8px); opacity:0; pointer-events:none; transition:transform 0.3s var(--ease),opacity 0.26s ease; z-index:90; }
+    .mobile-nav.open { transform:translateY(0); opacity:1; pointer-events:all; }
+    .mobile-nav ul { display:flex; flex-direction:column; gap:0.2rem; margin-bottom:1.2rem; }
+    .mobile-nav a { display:flex; align-items:center; gap:0.6rem; padding:0.75rem 1rem; font-size:0.92rem; color:var(--white-70); border-radius:10px; transition:background 0.2s,color 0.2s; }
+    .mobile-nav a i { color:var(--orange); width:16px; text-align:center; }
+    .mobile-nav a:hover { background:var(--white-10); color:var(--white); }
+    .mobile-cta { display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; padding:0.85rem; background:var(--orange); color:var(--white); font-size:0.92rem; font-weight:500; border-radius:50px; transition:background 0.2s; }
+    .mobile-cta:hover { background:var(--orange-light); }
+
+    /* ============================================================
+       REVEAL ANIMATIONS
+    ============================================================ */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-left { opacity:0; transform:translateX(-30px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+    .reveal-left.visible { opacity:1; transform:translateX(0); }
+    .d1{transition-delay:0.05s;} .d2{transition-delay:0.13s;} .d3{transition-delay:0.21s;} .d4{transition-delay:0.29s;}
+
+    /* ============================================================
+       PAGE HERO
+    ============================================================ */
+    .page-hero {
+      padding: calc(var(--nav-h) + 3.5rem) 0 4rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+      width:700px; height:400px;
+      background:radial-gradient(ellipse, var(--orange-glow), transparent 65%);
+      pointer-events:none;
+    }
+    /* Grid lines */
+    .page-hero::after {
+      content:''; position:absolute; inset:0;
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+      background-size:60px 60px;
+      mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);
+      pointer-events:none;
+    }
+    .page-hero-inner { position:relative; z-index:1; text-align:center; }
+    .tag { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.9rem; background:var(--orange-soft); border:1px solid rgba(255,107,43,0.22); color:var(--orange); font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; border-radius:50px; margin-bottom:1rem; }
+    .page-hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2.2rem,4.5vw,3.2rem); font-weight:800; line-height:1.1; letter-spacing:-0.02em; margin-bottom:1rem; }
+    .page-hero p { font-size:1rem; color:var(--white-70); max-width:520px; margin:0 auto; line-height:1.75; }
+
+    /* ============================================================
+       MAIN LAYOUT — Two column
+    ============================================================ */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 3rem;
+      padding: 4rem 0 6rem;
+      align-items: start;
+    }
+
+    /* ============================================================
+       LEFT — WHY VOLUNTEER + CATEGORIES
+    ============================================================ */
+    .left-col h2 {
+      font-family:'Syne',sans-serif;
+      font-size:1.6rem; font-weight:800;
+      line-height:1.2; margin-bottom:1rem;
+    }
+    .left-col > p {
+      font-size:0.95rem; color:var(--white-70);
+      line-height:1.8; margin-bottom:2rem;
+    }
+
+    /* Why volunteer list */
+    .why-list { display:flex; flex-direction:column; gap:0.75rem; margin-bottom:2.5rem; }
+    .why-item {
+      display:flex; align-items:flex-start; gap:0.85rem;
+      padding:1rem 1.1rem;
+      background:var(--black-3); border:1px solid var(--border); border-radius:14px;
+      transition:border-color 0.25s, transform 0.25s;
+    }
+    .why-item:hover { border-color:rgba(255,107,43,0.3); transform:translateX(4px); }
+    .why-icon { width:36px; height:36px; background:var(--orange-soft); border:1px solid rgba(255,107,43,0.2); border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .why-icon i { color:var(--orange); font-size:0.9rem; }
+    .why-text h4 { font-size:0.9rem; font-weight:500; margin-bottom:0.2rem; }
+    .why-text p  { font-size:0.8rem; color:var(--white-40); line-height:1.5; }
+
+    /* Category selector cards */
+    .section-label {
+      font-family:'Syne',sans-serif; font-size:0.78rem; font-weight:700;
+      text-transform:uppercase; letter-spacing:0.1em; color:var(--white-40);
+      margin-bottom:0.85rem;
+    }
+
+    .cat-cards { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; margin-bottom:2.5rem; }
+    .cat-card {
+      padding:0.85rem 1rem;
+      background:var(--black-3); border:1px solid var(--border); border-radius:12px;
+      display:flex; align-items:center; gap:0.6rem;
+      font-size:0.85rem; color:var(--white-70);
+      cursor:pointer; transition:border-color 0.22s, background 0.22s, color 0.22s;
+    }
+    .cat-card i { font-size:0.9rem; }
+    .cat-card.food        { --cc:#FF6B2B; }
+    .cat-card.environment { --cc:#4CAF82; }
+    .cat-card.elderly     { --cc:#4A90D9; }
+    .cat-card.education   { --cc:#9B59B6; }
+    .cat-card:hover, .cat-card.selected {
+      border-color:var(--cc);
+      background:rgba(from var(--cc) r g b / 0.08);
+      color:var(--white);
+    }
+    .cat-card i { color:var(--cc); }
+
+    /* Testimonial mini */
+    .mini-testi {
+      background:var(--black-3); border:1px solid var(--border);
+      border-radius:16px; padding:1.25rem 1.5rem;
+    }
+    .mini-testi-quote {
+      font-size:0.88rem; color:var(--white-70); line-height:1.7;
+      font-style:italic; margin-bottom:1rem;
+    }
+    .mini-testi-author { display:flex; align-items:center; gap:0.75rem; }
+    .mini-avatar { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; flex-shrink:0; }
+    .mini-testi-author h5 { font-size:0.85rem; font-weight:500; }
+    .mini-testi-author p  { font-size:0.72rem; color:var(--white-40); }
+    .mini-stars { display:flex; gap:2px; margin-bottom:0.5rem; }
+    .mini-stars i { font-size:0.7rem; color:var(--orange); }
+
+    /* ============================================================
+       RIGHT — FORM CARD
+    ============================================================ */
+    .form-card {
+      background:var(--black-3);
+      border:1px solid rgba(255,107,43,0.18);
+      border-radius:24px;
+      padding:2.25rem;
+      position:sticky;
+      top:calc(var(--nav-h) + 2rem);
+    }
+
+    .form-card-header { margin-bottom:1.75rem; }
+    .form-card-header h3 { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:800; margin-bottom:0.35rem; }
+    .form-card-header p  { font-size:0.85rem; color:var(--white-40); line-height:1.6; }
+
+    /* Progress steps */
+    .form-steps {
+      display:flex; align-items:center; gap:0; margin-bottom:2rem;
+    }
+    .step-dot {
+      display:flex; flex-direction:column; align-items:center; gap:0.3rem;
+      flex:1;
+    }
+    .step-dot .dot {
+      width:28px; height:28px; border-radius:50%;
+      background:var(--black-4); border:1px solid var(--border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.7rem; font-weight:600; color:var(--white-40);
+      transition:background 0.3s, border-color 0.3s, color 0.3s;
+    }
+    .step-dot.active .dot { background:var(--orange); border-color:var(--orange); color:var(--white); }
+    .step-dot.done   .dot { background:var(--green);  border-color:var(--green);  color:var(--white); }
+    .step-dot .step-label { font-size:0.65rem; color:var(--white-40); text-align:center; }
+    .step-dot.active .step-label, .step-dot.done .step-label { color:var(--white-70); }
+    .step-line { flex:1; height:1px; background:var(--border); margin:0 0.25rem; margin-bottom:1.4rem; transition:background 0.3s; }
+    .step-line.done { background:var(--green); }
+
+    /* Override Bootstrap form styles for dark theme */
+    .form-control, .form-select {
+      background: var(--black-4) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--white) !important;
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 0.9rem !important;
+      border-radius: 10px !important;
+      padding: 0.75rem 1rem !important;
+      transition: border-color 0.25s, box-shadow 0.25s !important;
+    }
+    .form-control::placeholder, .form-select::placeholder { color:var(--white-40) !important; }
+    .form-control:focus, .form-select:focus {
+      background: var(--black-4) !important;
+      border-color: rgba(255,107,43,0.5) !important;
+      box-shadow: 0 0 0 3px rgba(255,107,43,0.1) !important;
+      color: var(--white) !important;
+    }
+    .form-select option { background:var(--black-3); color:var(--white); }
+    .form-label { font-size:0.82rem; color:var(--white-70); margin-bottom:0.4rem; font-weight:500; }
+
+    /* Bootstrap validation overrides */
+    .was-validated .form-control:valid,
+    .was-validated .form-select:valid {
+      border-color: var(--green) !important;
+      background-image: none !important;
+      box-shadow: 0 0 0 3px rgba(34,197,94,0.1) !important;
+    }
+    .was-validated .form-control:invalid,
+    .was-validated .form-select:invalid {
+      border-color: #EF4444 !important;
+      background-image: none !important;
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
+    }
+    .valid-feedback   { color: var(--green); font-size:0.75rem; }
+    .invalid-feedback { color: #EF4444;      font-size:0.75rem; }
+
+    /* Step panels */
+    .step-panel { display:none; }
+    .step-panel.active { display:block; animation: fadeIn 0.35s var(--ease); }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Form navigation buttons */
+    .form-nav { display:flex; gap:0.75rem; margin-top:1.5rem; }
+    .btn-next {
+      flex:1; padding:0.85rem; background:var(--orange); color:var(--white);
+      font-family:'DM Sans',sans-serif; font-size:0.92rem; font-weight:500;
+      border:none; border-radius:12px; cursor:pointer;
+      display:flex; align-items:center; justify-content:center; gap:0.5rem;
+      transition:background 0.25s,transform 0.25s,box-shadow 0.3s;
+      box-shadow:0 4px 16px var(--orange-glow);
+    }
+    .btn-next:hover { background:var(--orange-light); transform:translateY(-2px); box-shadow:0 8px 24px var(--orange-glow); }
+    .btn-back {
+      padding:0.85rem 1.25rem; background:var(--white-10); color:var(--white-70);
+      font-family:'DM Sans',sans-serif; font-size:0.92rem;
+      border:1px solid var(--border); border-radius:12px; cursor:pointer;
+      transition:background 0.2s,color 0.2s;
+    }
+    .btn-back:hover { background:rgba(255,255,255,0.12); color:var(--white); }
+
+    /* Character counter */
+    .char-counter { font-size:0.72rem; color:var(--white-40); text-align:right; margin-top:0.3rem; }
+
+    /* Checkbox custom */
+    .custom-check {
+      display:flex; align-items:flex-start; gap:0.65rem;
+      padding:0.75rem 0.9rem; background:var(--black-4); border:1px solid var(--border);
+      border-radius:10px; cursor:pointer; transition:border-color 0.2s;
+      margin-bottom:0.5rem;
+    }
+    .custom-check:hover { border-color:rgba(255,107,43,0.3); }
+    .custom-check input[type="checkbox"] { accent-color:var(--orange); width:16px; height:16px; margin-top:2px; flex-shrink:0; cursor:pointer; }
+    .custom-check label { font-size:0.85rem; color:var(--white-70); cursor:pointer; line-height:1.5; }
+
+    /* ============================================================
+       SUCCESS STATE
+    ============================================================ */
+    .success-state {
+      display:none;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      padding:1rem 0;
+      gap:1.1rem;
+    }
+
+    .success-icon {
+      width:70px; height:70px;
+      background:rgba(34,197,94,0.12);
+      border:2px solid var(--green);
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      animation: popIn 0.5s var(--ease);
+    }
+    @keyframes popIn { from{transform:scale(0)} to{transform:scale(1)} }
+    .success-icon i { color:var(--green); font-size:1.8rem; }
+    .success-state h3 { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:800; }
+    .success-state p  { font-size:0.88rem; color:var(--white-40); line-height:1.7; max-width:280px; }
+
+    .success-actions { display:flex; flex-direction:column; gap:0.6rem; width:100%; margin-top:0.5rem; }
+    .btn-explore {
+      display:flex; align-items:center; justify-content:center; gap:0.5rem;
+      padding:0.8rem; background:var(--orange); color:var(--white);
+      font-size:0.88rem; font-weight:500; border-radius:10px;
+      transition:background 0.2s;
+    }
+    .btn-explore:hover { background:var(--orange-light); }
+    .btn-another {
+      display:flex; align-items:center; justify-content:center;
+      padding:0.75rem; background:var(--white-10); color:var(--white-70);
+      font-size:0.85rem; border-radius:10px; border:1px solid var(--border);
+      cursor:pointer; font-family:'DM Sans',sans-serif;
+      transition:background 0.2s,color 0.2s;
+    }
+    .btn-another:hover { background:var(--white-10); color:var(--white); }
+
+    /* ============================================================
+       BOTTOM STATS STRIP
+    ============================================================ */
+    .bottom-strip {
+      border-top:1px solid var(--border);
+      padding:3rem 0;
+      background:var(--black-2);
+    }
+    .strip-inner { display:flex; align-items:center; justify-content:center; gap:4rem; flex-wrap:wrap; }
+    .strip-stat { text-align:center; }
+    .strip-stat h3 { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; color:var(--orange); }
+    .strip-stat p  { font-size:0.75rem; color:var(--white-40); text-transform:uppercase; letter-spacing:0.08em; margin-top:0.2rem; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer { background:var(--black); border-top:1px solid var(--border); padding:2rem 0; text-align:center; }
+    .footer p { font-size:0.82rem; color:var(--white-40); }
+    .footer span { color:var(--orange); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media(max-width:900px){
+      .main-layout { grid-template-columns:1fr; }
+      .form-card { position:static; }
+    }
+    @media(max-width:640px){
+      .nav-links,.nav-cta { display:none; }
+      .hamburger { display:flex; }
+      .mobile-nav { display:block; }
+      .cat-cards  { grid-template-columns:1fr 1fr; }
+      .strip-inner{ gap:2rem; }
+    }
+    @media(max-width:400px){
+      .cat-cards { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar ── -->
+  <nav class="navbar-custom" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Help<span>Near</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="ngo-posts.html">NGO Posts</a></li>
+        <li><a href="getinvolved.html" class="active">Get Involved</a></li>
+      </ul>
+      <a href="getinvolved.html" class="nav-cta">Join Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+      <li><a href="explore.html"><i class="fa fa-magnifying-glass"></i> Explore</a></li>
+      <li><a href="stories.html"><i class="fa fa-heart"></i> Stories</a></li>
+      <li><a href="./ngo-posts.html"><i class="fa fa-building"></i> NGO Posts</a></li>
+      <li><a href="getinvolved.html"><i class="fa fa-pen"></i> Get Involved</a></li>
+    </ul>
+    <a href="getinvolved.html" class="mobile-cta"><i class="fa fa-arrow-right"></i> Join Now</a>
+  </div>
+
+
+  <!-- ── Page Hero ── -->
+  <section class="page-hero">
+    <div class="container-custom page-hero-inner">
+      <div class="tag reveal"><i class="fa fa-bolt"></i> Take Action</div>
+      <h1 class="reveal d1">Get Involved.<br/>Make a Difference.</h1>
+      <p class="reveal d2">One simple form is all it takes. Fill in your details and a real community organizer will reach out to confirm your spot.</p>
+    </div>
+  </section>
+
+
+  <!-- ── Main Layout ── -->
+  <div class="container-custom">
+    <div class="main-layout">
+
+      <!-- ── LEFT COLUMN ── -->
+      <div class="left-col">
+
+        <!-- Why volunteer -->
+        <h2 class="reveal">Why volunteer<br/>with HelpNear?</h2>
+        <p class="reveal d1">You don't need experience, qualifications, or lots of time. You just need to show up. Here's what you'll gain:</p>
+
+        <div class="why-list">
+          <div class="why-item reveal d1">
+            <div class="why-icon"><i class="fa fa-heart"></i></div>
+            <div class="why-text">
+              <h4>Real Community Impact</h4>
+              <p>Your time directly improves lives  from feeding families to tutoring children and caring for the elderly.</p>
+            </div>
+          </div>
+          <div class="why-item reveal d2">
+            <div class="why-icon"><i class="fa fa-users"></i></div>
+            <div class="why-text">
+              <h4>Meet Amazing People</h4>
+              <p>Join a network of kind, motivated volunteers who become friends, mentors, and lifelong connections.</p>
+            </div>
+          </div>
+          <div class="why-item reveal d3">
+            <div class="why-icon"><i class="fa fa-star"></i></div>
+            <div class="why-text">
+              <h4>Build Skills & Experience</h4>
+              <p>Gain hands-on experience in communication, leadership, and teamwork  valuable in any career.</p>
+            </div>
+          </div>
+          <div class="why-item reveal d4">
+            <div class="why-icon"><i class="fa fa-smile"></i></div>
+            <div class="why-text">
+              <h4>Feel Good Every Week</h4>
+              <p>Volunteering is one of the most proven ways to boost your own wellbeing and sense of purpose.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category cards -->
+        <p class="section-label reveal">Areas you can help in</p>
+        <div class="cat-cards reveal">
+          <div class="cat-card food"><i class="fa fa-bowl-food"></i> Food Aid</div>
+          <div class="cat-card environment"><i class="fa fa-leaf"></i> Environment</div>
+          <div class="cat-card elderly"><i class="fa fa-person-cane"></i> Elderly Care</div>
+          <div class="cat-card education"><i class="fa fa-book-open"></i> Education</div>
+        </div>
+
+        <!-- Mini testimonial -->
+        <div class="mini-testi reveal">
+          <div class="mini-stars">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i>
+            <i class="fa fa-star"></i><i class="fa fa-star"></i>
+          </div>
+          <p class="mini-testi-quote">"Filling out the form took less than 2 minutes. By the next morning I had a message from the organizer confirming my first shift. I've been volunteering every weekend since."</p>
+          <div class="mini-testi-author">
+            <div class="mini-avatar" style="background:rgba(255,107,43,0.15);color:var(--orange);">S</div>
+            <div>
+              <h5>Sarah K.</h5>
+              <p>Food Aid Volunteer · 6 months</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ── RIGHT COLUMN — FORM CARD ── -->
+      <div class="form-card reveal">
+
+        <!-- Header -->
+        <div class="form-card-header">
+          <h3>Join HelpNear</h3>
+          <p>Takes less than 2 minutes. We'll match you with the right initiative.</p>
+        </div>
+
+        <!-- Step indicators -->
+        <div class="form-steps">
+          <div class="step-dot active" id="dot1">
+            <div class="dot">1</div>
+            <span class="step-label">You</span>
+          </div>
+          <div class="step-line" id="line1"></div>
+          <div class="step-dot" id="dot2">
+            <div class="dot">2</div>
+            <span class="step-label">Interests</span>
+          </div>
+          <div class="step-line" id="line2"></div>
+          <div class="step-dot" id="dot3">
+            <div class="dot">3</div>
+            <span class="step-label">Availability</span>
+          </div>
+        </div>
+
+        <!-- MULTI-STEP FORM with Bootstrap validation -->
+        <form id="volunteerForm" novalidate>
+
+          <!-- ── STEP 1: Personal Info ── -->
+          <div class="step-panel active" id="step1">
+
+            <div class="mb-3">
+              <label class="form-label">Full Name *</label>
+              <input type="text" class="form-control" id="fullName"
+                     placeholder="e.g. Ahmed Khan" required minlength="2"/>
+              <div class="valid-feedback">Looks great!</div>
+              <div class="invalid-feedback">Please enter your full name.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email Address *</label>
+              <input type="email" class="form-control" id="email"
+                     placeholder="you@example.com" required/>
+              <div class="valid-feedback">Valid email!</div>
+              <div class="invalid-feedback">Please enter a valid email address.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <input type="tel" class="form-control" id="phone"
+                     placeholder="+92 300 0000000"/>
+              <div class="valid-feedback">Got it!</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Your City *</label>
+              <input type="text" class="form-control" id="city"
+                     placeholder="e.g. Karachi" required/>
+              <div class="valid-feedback">Perfect!</div>
+              <div class="invalid-feedback">Please enter your city.</div>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn-next" onclick="goToStep(2)">
+                Continue <i class="fa fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ── STEP 2: Interests ── -->
+          <div class="step-panel" id="step2">
+
+            <div class="mb-3">
+              <label class="form-label">Area of Interest *</label>
+              <select class="form-select" id="interest" required>
+                <option value="" disabled selected>Select a category…</option>
+                <option value="food">🍲 Food Aid</option>
+                <option value="environment">🌿 Environment</option>
+                <option value="elderly">👴 Elderly Care</option>
+                <option value="education">📚 Education</option>
+                <option value="any">✨ Open to Anything</option>
+              </select>
+              <div class="valid-feedback">Great choice!</div>
+              <div class="invalid-feedback">Please select an area of interest.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Specific Initiative (optional)</label>
+              <select class="form-select" id="initiative">
+                <option value="" selected>No preference  match me</option>
+                <option value="1">Weekend Food Drive Downtown</option>
+                <option value="2">Community Kitchen Meals</option>
+                <option value="3">School Lunch Support Program</option>
+                <option value="4">Riverside Park Cleanup</option>
+                <option value="5">Tree Plantation Drive</option>
+                <option value="6">Recycling Awareness Campaign</option>
+                <option value="7">Senior Companion Program</option>
+                <option value="8">Grocery & Errand Assistance</option>
+                <option value="9">Tech Help for Seniors</option>
+                <option value="10">After-School Tutoring</option>
+                <option value="11">Book Donation Drive</option>
+                <option value="12">Digital Literacy Workshops</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Tell us about yourself (optional)</label>
+              <textarea class="form-control" id="message" rows="3"
+                        maxlength="300"
+                        placeholder="Any skills, experience, or reason you want to volunteer…"
+                        oninput="updateCounter()"></textarea>
+              <div class="char-counter"><span id="charCount">0</span>/300</div>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn-back" onclick="goToStep(1)">
+                <i class="fa fa-arrow-left"></i>
+              </button>
+              <button type="button" class="btn-next" onclick="goToStep(3)">
+                Continue <i class="fa fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ── STEP 3: Availability ── -->
+          <div class="step-panel" id="step3">
+
+            <div class="mb-3">
+              <label class="form-label">When are you available? *</label>
+              <select class="form-select" id="availability" required>
+                <option value="" disabled selected>Select availability…</option>
+                <option value="weekdays">Weekdays only</option>
+                <option value="weekends">Weekends only</option>
+                <option value="both">Both weekdays & weekends</option>
+                <option value="flexible">Fully flexible</option>
+              </select>
+              <div class="valid-feedback">Great!</div>
+              <div class="invalid-feedback">Please select your availability.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Hours per week you can commit?</label>
+              <select class="form-select" id="hours">
+                <option value="1-2">1–2 hours</option>
+                <option value="3-4" selected>3–4 hours</option>
+                <option value="5-8">5–8 hours</option>
+                <option value="8+">8+ hours</option>
+              </select>
+            </div>
+
+            <!-- Agreements -->
+            <div class="mb-3">
+              <label class="form-label">Please confirm *</label>
+              <div class="custom-check">
+                <input type="checkbox" id="agree1" required/>
+                <label for="agree1">I understand this is a volunteer role and I will not be compensated financially.</label>
+              </div>
+              <div class="custom-check">
+                <input type="checkbox" id="agree2" required/>
+                <label for="agree2">I agree to be contacted by a HelpNear organizer regarding my sign-up.</label>
+              </div>
+            </div>
+
+            <div class="form-nav">
+              <button type="button" class="btn-back" onclick="goToStep(2)">
+                <i class="fa fa-arrow-left"></i>
+              </button>
+              <button type="submit" class="btn-next">
+                <i class="fa fa-heart"></i> Submit & Join HelpNear
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- ── SUCCESS STATE ── -->
+        <div class="success-state" id="successState">
+          <div class="success-icon">
+            <i class="fa fa-check"></i>
+          </div>
+          <h3>You're in! 🎉</h3>
+          <p>Thank you for signing up. A community organizer will contact you within 24 hours to confirm your first shift.</p>
+          <div class="success-actions">
+            <a href="explore.html" class="btn-explore">
+              <i class="fa fa-magnifying-glass"></i> Explore More Initiatives
+            </a>
+            <button class="btn-another" onclick="resetForm()">
+              Submit Another Response
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── Bottom Stats ── -->
+  <div class="bottom-strip">
+    <div class="container-custom">
+      <div class="strip-inner">
+        <div class="strip-stat reveal"><h3>120+</h3><p>Active Volunteers</p></div>
+        <div class="strip-stat reveal d1"><h3>2 min</h3><p>To Sign Up</p></div>
+        <div class="strip-stat reveal d2"><h3>24hr</h3><p>Response Time</p></div>
+        <div class="strip-stat reveal d3"><h3>100%</h3><p>Free Forever</p></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container-custom">
+      <p>© 2026 HelpNear. Built with <span>♥</span> for communities everywhere.</p>
+    </div>
+  </footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ── Navbar ──────────────────────────────────────────────────
+    const navbar    = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', scrollY > 10), {passive:true});
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open', open);
+    });
+    mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('open'); mobileNav.classList.remove('open');
+    }));
+    document.addEventListener('click', e => {
+      if (!navbar.contains(e.target) && !mobileNav.contains(e.target)) {
+        hamburger.classList.remove('open'); mobileNav.classList.remove('open');
+      }
+    });
+
+    // ── Scroll reveal ────────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach(el => obs.observe(el));
+
+    // ── Category card click highlight ───────────────────────────
+    document.querySelectorAll('.cat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        // Also set the interest dropdown to match
+        const map = { food:'food', environment:'environment', elderly:'elderly', education:'education' };
+        const cat = [...card.classList].find(c => map[c]);
+        if (cat) document.getElementById('interest').value = cat;
+      });
+    });
+
+    // ── Pre-fill initiative from URL ?initiative= ────────────────
+    const urlInit = new URLSearchParams(window.location.search).get('initiative');
+    if (urlInit) {
+      const sel = document.getElementById('initiative');
+      for (let i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === urlInit) { sel.selectedIndex = i; break; }
+      }
+    }
+
+    // ── Multi-step form logic ────────────────────────────────────
+    let currentStep = 1;
+
+    // Step validation fields per step
+    const stepFields = {
+      1: ['fullName', 'email', 'city'],
+      2: ['interest'],
+      3: ['availability', 'agree1', 'agree2']
+    };
+
+    function goToStep(step) {
+      // Validate current step before proceeding forward
+      if (step > currentStep) {
+        const fields = stepFields[currentStep];
+        let valid = true;
+
+        fields.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.add('was-validated-field');
+
+          if (el.type === 'checkbox') {
+            if (!el.checked) {
+              el.closest('.custom-check').style.borderColor = '#EF4444';
+              valid = false;
+            } else {
+              el.closest('.custom-check').style.borderColor = 'var(--green)';
+            }
+          } else {
+            if (!el.checkValidity()) {
+              el.classList.add('is-invalid');
+              el.classList.remove('is-valid');
+              valid = false;
+            } else {
+              el.classList.add('is-valid');
+              el.classList.remove('is-invalid');
+            }
+          }
+        });
+
+        if (!valid) return; // stop if invalid
+      }
+
+      // Hide current, show next
+      document.getElementById(`step${currentStep}`).classList.remove('active');
+      document.getElementById(`step${step}`).classList.add('active');
+
+      // Update step dots
+      updateDots(step);
+      currentStep = step;
+    }
+
+    function updateDots(step) {
+      for (let i = 1; i <= 3; i++) {
+        const dot  = document.getElementById(`dot${i}`);
+        dot.classList.remove('active', 'done');
+        if (i < step)  dot.classList.add('done');
+        if (i === step) dot.classList.add('active');
+      }
+      // Update connector lines
+      for (let i = 1; i <= 2; i++) {
+        const line = document.getElementById(`line${i}`);
+        line.classList.toggle('done', i < step);
+      }
+    }
+
+    // ── Form submission ──────────────────────────────────────────
+    document.getElementById('volunteerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Validate step 3 fields
+      const fields3 = stepFields[3];
+      let valid = true;
+
+      fields3.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') {
+          if (!el.checked) {
+            el.closest('.custom-check').style.borderColor = '#EF4444';
+            valid = false;
+          } else {
+            el.closest('.custom-check').style.borderColor = 'var(--green)';
+          }
+        } else {
+          if (!el.checkValidity()) {
+            el.classList.add('is-invalid'); el.classList.remove('is-valid');
+            valid = false;
+          } else {
+            el.classList.add('is-valid'); el.classList.remove('is-invalid');
+          }
+        }
+      });
+
+      if (!valid) return;
+
+      // Show success
+      document.getElementById('step3').classList.remove('active');
+      document.querySelector('.form-steps').style.display    = 'none';
+      document.querySelector('.form-card-header').style.display = 'none';
+      document.getElementById('successState').style.display  = 'flex';
+      document.getElementById('volunteerForm').style.display = 'none';
+
+      // Mark all dots done
+      updateDots(4);
+    });
+
+    // ── Reset form ───────────────────────────────────────────────
+    function resetForm() {
+      document.getElementById('volunteerForm').reset();
+      document.getElementById('volunteerForm').style.display = 'block';
+      document.getElementById('successState').style.display  = 'none';
+      document.querySelector('.form-steps').style.display    = 'flex';
+      document.querySelector('.form-card-header').style.display = 'block';
+
+      // Remove all validation classes
+      document.querySelectorAll('.is-valid, .is-invalid').forEach(el => {
+        el.classList.remove('is-valid', 'is-invalid');
+      });
+
+      currentStep = 1;
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('step1').classList.add('active');
+      updateDots(1);
+      document.getElementById('charCount').textContent = '0';
+    }
+
+    // ── Character counter for textarea ───────────────────────────
+    function updateCounter() {
+      const len = document.getElementById('message').value.length;
+      document.getElementById('charCount').textContent = len;
+    }
+
+    // ── Live validation on input ─────────────────────────────────
+    ['fullName','email','city','interest','availability'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', () => {
+        if (el.classList.contains('is-invalid') || el.classList.contains('is-valid')) {
+          if (el.checkValidity()) {
+            el.classList.add('is-valid'); el.classList.remove('is-invalid');
+          } else {
+            el.classList.add('is-invalid'); el.classList.remove('is-valid');
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

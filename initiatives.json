@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "category": "food",
+    "title": "Weekend Food Drive Downtown",
+    "location": "Central Park Area",
+    "date": "Every Saturday, 9AM–1PM",
+    "urgency": "high",
+    "description": "Help collect and distribute non-perishable food items to over 100 families each weekend.",
+    "fullDescription": "Every Saturday morning, a dedicated team of volunteers gathers at the Central Park Area to collect, sort, and distribute non-perishable food items to families in need. This initiative has been running for over two years and directly supports more than 100 households every single week. Volunteers work in a friendly, organized environment  no prior experience is needed, just a willing heart and a few hours of your time.",
+    "tasks": [
+      "Sort and organize donated food items by category",
+      "Pack family-sized bags with balanced nutrition",
+      "Assist families during the distribution window",
+      "Help with setup at 8:30AM and cleanup after 1PM"
+    ],
+    "requirements": [
+      "Anyone aged 14 and above",
+      "No prior experience required",
+      "2–4 hour time commitment",
+      "Comfortable clothing recommended"
+    ],
+    "organizer": "John D. — Community Food Lead",
+    "email": "fooddrive@helpnear.org",
+    "spotsLeft": 8
+  },
+  {
+    "id": 2,
+    "category": "food",
+    "title": "Community Kitchen Meals",
+    "location": "Eastside Community Hall",
+    "date": "Every Tuesday & Thursday, 4PM–7PM",
+    "urgency": "medium",
+    "description": "Cook and serve warm meals to homeless individuals and low-income families.",
+    "fullDescription": "The Community Kitchen runs three evenings a week, preparing and serving hot meals to homeless individuals and low-income families in the Eastside neighborhood. Volunteers work alongside an experienced kitchen coordinator to prepare nutritious meals from donated ingredients. This is one of the most hands-on and rewarding volunteering experiences HelpNear offers  you leave knowing exactly who you helped.",
+    "tasks": [
+      "Assist in preparing and cooking meals under kitchen coordinator guidance",
+      "Set up tables, chairs, and serving stations before service",
+      "Serve food and beverages warmly to guests",
+      "Clean up kitchen and dining area after service ends"
+    ],
+    "requirements": [
+      "Ages 16 and above",
+      "No cooking experience needed  training provided",
+      "3-hour commitment per session",
+      "Hair tied back, closed-toe shoes required"
+    ],
+    "organizer": "Maria S.  Kitchen Coordinator",
+    "email": "kitchen@helpnear.org",
+    "spotsLeft": 5
+  },
+  {
+    "id": 3,
+    "category": "food",
+    "title": "School Lunch Support Program",
+    "location": "Lincoln Elementary School",
+    "date": "Monday to Friday, 11AM–1PM",
+    "urgency": "high",
+    "description": "Ensure no child goes hungry at school by preparing and delivering packed lunches.",
+    "fullDescription": "Too many children arrive at Lincoln Elementary without a packed lunch. This program ensures every student gets a nutritious midday meal regardless of their family's financial situation. Volunteers help prepare, pack, and distribute lunches each weekday. It's a small commitment with an enormous impact  because a child who isn't hungry learns better, feels better, and shows up to school more confidently.",
+    "tasks": [
+      "Prepare and assemble packed lunches using donated ingredients",
+      "Label and sort lunch bags by classroom",
+      "Assist with delivery to classrooms during lunch hour",
+      "Track and report daily meal counts to the program coordinator"
+    ],
+    "requirements": [
+      "Ages 18 and above",
+      "Background check may be required (school policy)",
+      "2-hour daily commitment",
+      "Reliable weekday availability preferred"
+    ],
+    "organizer": "Priya N.  School Program Lead",
+    "email": "schoollunch@helpnear.org",
+    "spotsLeft": 3
+  },
+  {
+    "id": 4,
+    "category": "environment",
+    "title": "Riverside Park Cleanup",
+    "location": "Riverside Park, Main Entrance",
+    "date": "Every Sunday, 8AM–11AM",
+    "urgency": "medium",
+    "description": "Join our crew collecting litter and restoring the natural beauty of Riverside Park.",
+    "fullDescription": "Riverside Park is one of the city's most beloved green spaces  but years of neglect and increased footfall have left it littered and overgrown. Every Sunday morning, a team of volunteers meets at the main entrance to collect waste, remove invasive plants, and restore footpaths. It's a great outdoor activity for individuals, families, and groups. All equipment is provided  just bring your energy.",
+    "tasks": [
+      "Collect and bag litter across designated park zones",
+      "Remove invasive plant species from garden beds",
+      "Clear and restore footpaths for public access",
+      "Sort collected waste into recyclable and non-recyclable bags"
+    ],
+    "requirements": [
+      "All ages welcome  children must be accompanied by an adult",
+      "Wear sturdy, closed-toe shoes",
+      "Gloves and bags are provided on-site",
+      "3-hour outdoor commitment"
+    ],
+    "organizer": "Marcus T.  Environment Lead",
+    "email": "cleanup@helpnear.org",
+    "spotsLeft": 15
+  },
+  {
+    "id": 5,
+    "category": "environment",
+    "title": "Tree Plantation Drive",
+    "location": "Northside Vacant Lots",
+    "date": "Selected Saturdays this Month",
+    "urgency": "low",
+    "description": "Help us plant 500 trees across the city. Tools and saplings provided.",
+    "fullDescription": "As part of the city's green initiative, HelpNear is coordinating a major tree plantation drive across multiple vacant lots in the Northside district. The goal is to plant 500 native trees this season, improving air quality, providing shade, and bringing life back to neglected urban spaces. This is a perfect activity for families, school groups, and corporate teams looking to give back in a tangible way.",
+    "tasks": [
+      "Dig planting holes under supervisor guidance",
+      "Plant and secure saplings in designated spots",
+      "Water newly planted trees and apply mulch",
+      "Label and record each tree's species and location"
+    ],
+    "requirements": [
+      "All ages welcome  children need adult supervision",
+      "Tools and saplings fully provided",
+      "Wear weather-appropriate clothing and sturdy footwear",
+      "3–5 hour outdoor commitment"
+    ],
+    "organizer": "Linda G.  Green City Coordinator",
+    "email": "trees@helpnear.org",
+    "spotsLeft": 20
+  },
+  {
+    "id": 6,
+    "category": "environment",
+    "title": "Recycling Awareness Campaign",
+    "location": "City-Wide Various Neighborhoods",
+    "date": "Ongoing  Flexible Scheduling",
+    "urgency": "low",
+    "description": "Go door-to-door educating neighbors about recycling and distribute free kits.",
+    "fullDescription": "Many residents want to recycle but don't know where to start. This campaign sends trained volunteers door-to-door in underserved neighborhoods to share simple recycling guides and hand out free starter kits. It's a conversation-based initiative  no heavy lifting, no technical skills needed. If you can have a friendly chat and explain a few basics, you're perfectly qualified.",
+    "tasks": [
+      "Visit assigned households and introduce the recycling program",
+      "Explain recycling categories using provided visual guides",
+      "Distribute free recycling starter kits to households",
+      "Record participation data for the campaign report"
+    ],
+    "requirements": [
+      "Ages 16 and above",
+      "Friendly, communicative personality",
+      "Flexible 2–4 hour slots available mornings and evenings",
+      "Training session provided before first shift"
+    ],
+    "organizer": "Ahmed K.  Awareness Coordinator",
+    "email": "recycling@helpnear.org",
+    "spotsLeft": 12
+  },
+  {
+    "id": 7,
+    "category": "elderly",
+    "title": "Senior Companion Program",
+    "location": "Sunset Retirement Home",
+    "date": "Weekends, 10AM–2PM",
+    "urgency": "high",
+    "description": "Spend a few hours chatting and playing games with seniors who need companionship.",
+    "fullDescription": "Loneliness among elderly residents is a silent crisis. At Sunset Retirement Home, many residents go days without a meaningful conversation. The Senior Companion Program matches volunteers with residents for weekly visits  sharing stories, playing board games, reading together, or simply sitting and chatting. The impact is profound: studies show regular social interaction significantly improves mental and physical health outcomes in elderly individuals.",
+    "tasks": [
+      "Spend 1–2 hours in genuine conversation with assigned residents",
+      "Play board games, cards, or do puzzles together",
+      "Read aloud from books, newspapers, or magazines",
+      "Participate in group activities organized by the home"
+    ],
+    "requirements": [
+      "Ages 16 and above",
+      "Warm, patient, and empathetic personality",
+      "Weekend availability (minimum once a month)",
+      "Brief orientation session required before first visit"
+    ],
+    "organizer": "James L.  Elderly Care Coordinator",
+    "email": "seniors@helpnear.org",
+    "spotsLeft": 4
+  },
+  {
+    "id": 8,
+    "category": "elderly",
+    "title": "Grocery & Errand Assistance",
+    "location": "Westside Neighborhood",
+    "date": "Flexible  Weekdays & Weekends",
+    "urgency": "medium",
+    "description": "Help elderly residents with grocery shopping and essential errands.",
+    "fullDescription": "Many elderly residents in the Westside neighborhood can no longer drive or travel independently, making simple errands like grocery shopping, pharmacy visits, and bill payments incredibly difficult. This program pairs volunteers with nearby seniors for weekly errand runs. It's flexible, informal, and deeply appreciated often forming long-lasting friendships between volunteers and the people they support.",
+    "tasks": [
+      "Assist assigned senior with weekly grocery shopping",
+      "Help with pharmacy pickups and prescription management",
+      "Accompany seniors to medical or administrative appointments",
+      "Report any welfare concerns to the program coordinator"
+    ],
+    "requirements": [
+      "Ages 18 and above",
+      "Valid driver's license preferred but not required",
+      "Reliable, punctual, and trustworthy",
+      "Background check required"
+    ],
+    "organizer": "Susan B.  Westside Outreach",
+    "email": "errands@helpnear.org",
+    "spotsLeft": 6
+  },
+  {
+    "id": 9,
+    "category": "elderly",
+    "title": "Tech Help for Seniors",
+    "location": "Community Library, Room 4B",
+    "date": "Every Wednesday, 2PM–5PM",
+    "urgency": "low",
+    "description": "Teach seniors how to use smartphones and video call their families.",
+    "fullDescription": "For many elderly residents, a smartphone is a gateway to their family  but the learning curve feels impossible alone. This weekly workshop at the Community Library pairs seniors with patient volunteer tech coaches in a relaxed, friendly environment. Sessions cover everything from making phone calls and sending messages to video calling grandchildren and using health apps. No technical background required  just patience and clarity.",
+    "tasks": [
+      "Teach basics: calls, texts, photos, and settings",
+      "Guide seniors through video calling apps like WhatsApp or FaceTime",
+      "Help with internet safety and avoiding online scams",
+      "Provide one-on-one support during open practice time"
+    ],
+    "requirements": [
+      "Ages 16 and above",
+      "Comfortable using a smartphone or tablet",
+      "Patient and clear communicator",
+      "3-hour weekly commitment"
+    ],
+    "organizer": "Linda G.  Digital Inclusion Lead",
+    "email": "techhelp@helpnear.org",
+    "spotsLeft": 9
+  },
+  {
+    "id": 10,
+    "category": "education",
+    "title": "After-School Tutoring",
+    "location": "South District Community Centre",
+    "date": "Monday to Friday, 3PM–5PM",
+    "urgency": "high",
+    "description": "Help students in grades 3–8 with math, reading, and science after school.",
+    "fullDescription": "Many children in the South District fall behind in core subjects simply because they don't have access to academic support at home. This after-school tutoring program provides free, one-on-one and small-group tutoring in math, reading, and science for students in grades 3 to 8. Volunteer tutors are matched with students based on subject strength. The results speak for themselves  many students have gone from near-failing to top of their class.",
+    "tasks": [
+      "Tutor 1–3 students in assigned subjects during each session",
+      "Review homework and explain concepts in simple terms",
+      "Track each student's weekly progress in a shared log",
+      "Communicate updates to the program coordinator monthly"
+    ],
+    "requirements": [
+      "Ages 17 and above",
+      "Strong understanding of at least one subject (math, science, or English)",
+      "Reliable weekday afternoon availability",
+      "Enthusiasm for working with children"
+    ],
+    "organizer": "Aisha M.  Education Program Lead",
+    "email": "tutoring@helpnear.org",
+    "spotsLeft": 2
+  },
+  {
+    "id": 11,
+    "category": "education",
+    "title": "Book Donation Drive",
+    "location": "City-Wide Drop Points",
+    "date": "Ongoing This Month",
+    "urgency": "medium",
+    "description": "Collect and sort used books for distribution to schools in low-income neighborhoods.",
+    "fullDescription": "Thousands of children in low-income neighborhoods attend schools with nearly empty libraries. This month-long drive collects used books from across the city and distributes them to schools and children's libraries that need them most. Volunteers help manage donation drop points, sort and categorize incoming books, and assist with delivery runs to partner schools. It's flexible, friendly, and leaves a lasting impact on children's literacy.",
+    "tasks": [
+      "Manage assigned donation drop point and collect incoming books",
+      "Sort books by age group, condition, and subject",
+      "Pack and label boxes for delivery to partner schools",
+      "Assist with delivery runs on selected weekends"
+    ],
+    "requirements": [
+      "All ages welcome  under 16s need parental consent",
+      "Flexible scheduling  choose shifts that suit you",
+      "Ability to lift and carry boxes of books",
+      "Own transport useful for delivery shifts"
+    ],
+    "organizer": "David R.  Literacy Drive Coordinator",
+    "email": "books@helpnear.org",
+    "spotsLeft": 11
+  },
+  {
+    "id": 12,
+    "category": "education",
+    "title": "Digital Literacy Workshops",
+    "location": "Public Library, Room B",
+    "date": "Every Saturday, 10AM–1PM",
+    "urgency": "low",
+    "description": "Teach basic computer skills and internet safety to adults who lack digital access.",
+    "fullDescription": "In today's world, not knowing how to use a computer is a barrier to employment, healthcare, and daily life. This Saturday workshop at the Public Library teaches basic computer skills to adults who have had little or no digital experience. Topics include using email, browsing the internet safely, filling out online forms, and applying for jobs online. Volunteer instructors lead small groups in a calm, judgment-free environment.",
+    "tasks": [
+      "Lead or assist in teaching basic computer and internet skills",
+      "Help participants set up and use email accounts",
+      "Guide sessions on internet safety and recognizing scams",
+      "Support participants with job application tools and online forms"
+    ],
+    "requirements": [
+      "Ages 18 and above",
+      "Comfortable with computers and the internet",
+      "Patient and encouraging teaching style",
+      "Saturday morning availability (3 hours)"
+    ],
+    "organizer": "Sarah K.  Digital Access Lead",
+    "email": "digital@helpnear.org",
+    "spotsLeft": 7
+  }
+]

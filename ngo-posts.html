@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NGO Posts – HelpNear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --orange:      #FF6B2B;
+      --orange-soft: rgba(255,107,43,0.09);
+      --orange-glow: rgba(255,107,43,0.18);
+      --black:       #0A0A0A;
+      --black-2:     #111111;
+      --black-3:     #1A1A1A;
+      --white:       #FFFFFF;
+      --white-70:    rgba(255,255,255,0.70);
+      --white-40:    rgba(255,255,255,0.40);
+      --white-10:    rgba(255,255,255,0.07);
+      --border:      rgba(255,255,255,0.08);
+      --green:       #22C55E;
+      --nav-h:       70px;
+      --ease:        cubic-bezier(0.22,1,0.36,1);
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'DM Sans',sans-serif; background:var(--black); color:var(--white); overflow-x:hidden; }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+    .container { max-width:1100px; margin:0 auto; padding:0 2rem; }
+
+    /* ── Navbar ── */
+    .navbar { position:fixed; top:0; left:0; right:0; height:var(--nav-h); background:rgba(10,10,10,0.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); z-index:100; transition:box-shadow 0.3s; }
+    .navbar.scrolled { box-shadow:0 4px 24px rgba(0,0,0,0.3); }
+    .nav-inner { max-width:1100px; margin:0 auto; padding:0 2rem; height:100%; display:flex; align-items:center; justify-content:space-between; }
+    .logo { font-family:'Syne',sans-serif; font-size:1.45rem; font-weight:800; }
+    .logo span { color:var(--orange); }
+    .nav-links { display:flex; align-items:center; gap:0.2rem; }
+    .nav-links a { padding:0.45rem 0.9rem; font-size:0.88rem; color:var(--white-70); border-radius:8px; transition:color 0.2s,background 0.2s; }
+    .nav-links a:hover { color:var(--white); background:var(--white-10); }
+    .nav-links a.active { color:var(--white); }
+    .nav-cta { padding:0.5rem 1.2rem; background:var(--orange); color:var(--white); font-size:0.85rem; font-weight:500; border-radius:50px; transition:background 0.2s,transform 0.2s; }
+    .nav-cta:hover { background:#FF8C5A; transform:translateY(-1px); }
+    .hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+    .hamburger .bar { display:block; width:22px; height:2px; background:var(--white); border-radius:4px; transition:transform 0.34s var(--ease),opacity 0.22s; }
+    .hamburger.open .bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open .bar:nth-child(2){opacity:0;}
+    .hamburger.open .bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-nav { display:none; position:fixed; top:var(--nav-h); left:0; right:0; background:rgba(10,10,10,0.97); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); padding:1.5rem 2rem 2rem; transform:translateY(-8px); opacity:0; pointer-events:none; transition:transform 0.3s var(--ease),opacity 0.26s ease; z-index:90; }
+    .mobile-nav.open { transform:translateY(0); opacity:1; pointer-events:all; }
+    .mobile-nav ul { display:flex; flex-direction:column; gap:0.2rem; margin-bottom:1.2rem; }
+    .mobile-nav a { display:flex; align-items:center; gap:0.6rem; padding:0.75rem 1rem; font-size:0.92rem; color:var(--white-70); border-radius:10px; transition:background 0.2s,color 0.2s; }
+    .mobile-nav a i { color:var(--orange); width:16px; text-align:center; }
+    .mobile-nav a:hover { background:var(--white-10); color:var(--white); }
+    .mobile-cta { display:flex; align-items:center; justify-content:center; gap:0.5rem; width:100%; padding:0.85rem; background:var(--orange); color:var(--white); font-size:0.92rem; font-weight:500; border-radius:50px; transition:background 0.2s; }
+    .mobile-cta:hover { background:#FF8C5A; }
+
+    /* ── Reveal ── */
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.65s var(--ease),transform 0.65s var(--ease); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .d1{transition-delay:0.06s;} .d2{transition-delay:0.12s;} .d3{transition-delay:0.18s;}
+
+    /* ── Page Hero ── */
+    .page-hero { padding:calc(var(--nav-h)+3.5rem) 0 3.5rem; border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
+    .page-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:500px; height:500px; background:radial-gradient(circle,var(--orange-glow),transparent 65%); pointer-events:none; }
+    .hero-inner { position:relative; z-index:1; display:flex; align-items:flex-end; justify-content:space-between; gap:2rem; flex-wrap:wrap; }
+    .tag { display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.9rem; background:var(--orange-soft); border:1px solid rgba(255,107,43,0.22); color:var(--orange); font-size:0.75rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; border-radius:50px; margin-bottom:1rem; }
+    .page-hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2rem,4vw,3rem); font-weight:800; line-height:1.1; letter-spacing:-0.02em; margin-bottom:0.85rem; }
+    .page-hero p { font-size:1rem; color:var(--white-70); max-width:500px; line-height:1.75; }
+    .hero-cta { display:inline-flex; align-items:center; gap:0.5rem; padding:0.85rem 1.75rem; background:var(--orange); color:var(--white); font-size:0.92rem; font-weight:500; border-radius:50px; white-space:nowrap; transition:background 0.2s,transform 0.2s,box-shadow 0.2s; box-shadow:0 4px 20px var(--orange-glow); flex-shrink:0; }
+    .hero-cta:hover { background:#FF8C5A; transform:translateY(-2px); box-shadow:0 8px 28px var(--orange-glow); }
+
+    /* ── Controls ── */
+    .controls { padding:1.75rem 0; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .search-wrap { position:relative; width:340px; }
+    .search-wrap .s-icon { position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--white-40); font-size:0.85rem; pointer-events:none; }
+    .search-wrap input { width:100%; padding:0.75rem 1rem 0.75rem 2.6rem; background:var(--black-3); border:1px solid var(--border); border-radius:10px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:0.88rem; outline:none; transition:border-color 0.25s,box-shadow 0.25s; }
+    .search-wrap input::placeholder { color:var(--white-40); }
+    .search-wrap input:focus { border-color:rgba(255,107,43,0.4); box-shadow:0 0 0 3px rgba(255,107,43,0.08); }
+    .filters { display:flex; gap:0.45rem; flex-wrap:wrap; }
+    .filter-btn { display:inline-flex; align-items:center; gap:0.4rem; padding:0.45rem 1rem; background:var(--black-3); border:1px solid var(--border); color:var(--white-70); font-family:'DM Sans',sans-serif; font-size:0.82rem; border-radius:50px; cursor:pointer; transition:all 0.2s; }
+    .filter-btn:hover { border-color:rgba(255,107,43,0.3); color:var(--white); }
+    .filter-btn.active { background:var(--orange-soft); border-color:rgba(255,107,43,0.4); color:var(--orange); font-weight:500; }
+
+    /* ── Results info ── */
+    .results-info { padding:1.25rem 0 0; font-size:0.85rem; color:var(--white-40); }
+    .results-info strong { color:var(--white); }
+
+    /* ── NGO Cards ── */
+    .posts-section { padding:2rem 0 5rem; }
+    .posts-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+
+    .ngo-card { background:var(--black-3); border:1px solid var(--border); border-radius:20px; padding:1.75rem; display:flex; flex-direction:column; gap:1.1rem; position:relative; overflow:hidden; transition:border-color 0.28s,transform 0.28s,box-shadow 0.28s; animation:cardIn 0.5s var(--ease) both; }
+    @keyframes cardIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .ngo-card:hover { border-color:rgba(255,107,43,0.3); transform:translateY(-4px); box-shadow:0 14px 40px rgba(0,0,0,0.3); }
+    .ngo-card::before { content:''; position:absolute; top:-50px; right:-50px; width:180px; height:180px; background:radial-gradient(circle,var(--orange-glow),transparent 65%); opacity:0; transition:opacity 0.35s; pointer-events:none; }
+    .ngo-card:hover::before { opacity:1; }
+
+    /* Card top row */
+    .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; }
+    .ngo-avatar { width:46px; height:46px; border-radius:12px; background:var(--orange-soft); border:1px solid rgba(255,107,43,0.2); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:1rem; font-weight:800; color:var(--orange); flex-shrink:0; }
+    .ngo-info h4 { font-family:'Syne',sans-serif; font-size:0.95rem; font-weight:700; margin-bottom:0.2rem; display:flex; align-items:center; gap:0.4rem; }
+    .verified-badge { display:inline-flex; align-items:center; gap:0.25rem; padding:0.15rem 0.5rem; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.25); border-radius:50px; font-size:0.62rem; color:var(--green); font-weight:500; }
+    .verified-badge i { font-size:0.55rem; }
+    .ngo-info p { font-size:0.75rem; color:var(--white-40); }
+    .urgency-badge { display:inline-flex; align-items:center; gap:0.3rem; padding:0.28rem 0.7rem; border-radius:50px; font-size:0.68rem; font-weight:500; text-transform:uppercase; letter-spacing:0.05em; white-space:nowrap; flex-shrink:0; }
+    .urgency-badge.high   { background:rgba(239,68,68,0.12); color:#EF4444; border:1px solid rgba(239,68,68,0.2); }
+    .urgency-badge.medium { background:rgba(245,158,11,0.12); color:#F59E0B; border:1px solid rgba(245,158,11,0.2); }
+    .urgency-badge.low    { background:rgba(34,197,94,0.12);  color:#22C55E; border:1px solid rgba(34,197,94,0.2); }
+
+    /* Category tag */
+    .cat-tag { display:inline-flex; align-items:center; gap:0.35rem; padding:0.25rem 0.75rem; border-radius:50px; font-size:0.7rem; font-weight:500; text-transform:uppercase; letter-spacing:0.05em; align-self:flex-start; }
+    .cat-tag.food        { background:rgba(255,107,43,0.12); color:#FF6B2B; border:1px solid rgba(255,107,43,0.2); }
+    .cat-tag.environment { background:rgba(76,175,130,0.12); color:#4CAF82; border:1px solid rgba(76,175,130,0.2); }
+    .cat-tag.elderly     { background:rgba(74,144,217,0.12); color:#4A90D9; border:1px solid rgba(74,144,217,0.2); }
+    .cat-tag.education   { background:rgba(155,89,182,0.12); color:#9B59B6; border:1px solid rgba(155,89,182,0.2); }
+
+    /* Post title & body */
+    .post-title { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; line-height:1.3; }
+    .post-desc  { font-size:0.85rem; color:var(--white-70); line-height:1.75; }
+
+    /* Meta strip */
+    .card-meta { display:flex; gap:1.25rem; flex-wrap:wrap; }
+    .meta-item { display:flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:var(--white-40); }
+    .meta-item i { color:var(--orange); font-size:0.72rem; }
+
+    /* Volunteers needed pill */
+    .volunteers-pill { display:inline-flex; align-items:center; gap:0.4rem; padding:0.4rem 0.85rem; background:var(--orange-soft); border:1px solid rgba(255,107,43,0.2); border-radius:50px; font-size:0.78rem; color:var(--orange); font-weight:500; align-self:flex-start; }
+    .volunteers-pill .pulse { width:6px; height:6px; background:var(--orange); border-radius:50%; animation:pulse 2s ease infinite; }
+    @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 var(--orange-glow)} 50%{box-shadow:0 0 0 5px transparent} }
+
+    /* Tasks preview */
+    .tasks-preview { display:flex; flex-direction:column; gap:0.4rem; }
+    .task-row { display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--white-70); }
+    .task-row i { color:var(--orange); font-size:0.65rem; flex-shrink:0; }
+
+    /* Card footer */
+    .card-footer { display:flex; align-items:center; justify-content:space-between; padding-top:1rem; border-top:1px solid var(--border); margin-top:auto; gap:0.75rem; flex-wrap:wrap; }
+    .posted-date { font-size:0.75rem; color:var(--white-40); }
+    .contact-btn { display:inline-flex; align-items:center; gap:0.4rem; padding:0.5rem 1.1rem; background:var(--orange); color:var(--white); font-size:0.82rem; font-weight:500; border-radius:50px; transition:background 0.2s,transform 0.2s; }
+    .contact-btn:hover { background:#FF8C5A; transform:translateY(-1px); }
+
+    /* ── No results ── */
+    .no-results { display:none; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:5rem 0; text-align:center; grid-column:1/-1; }
+    .no-results i { font-size:2.5rem; color:var(--white-40); }
+    .no-results h3 { font-family:'Syne',sans-serif; font-size:1.2rem; font-weight:700; }
+    .no-results p  { font-size:0.88rem; color:var(--white-40); }
+    .no-results button { margin-top:0.5rem; padding:0.6rem 1.4rem; background:var(--orange); color:var(--white); font-size:0.85rem; border:none; border-radius:50px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+
+    /* ── CTA Banner ── */
+    .cta-banner { background:var(--black-2); border-top:1px solid var(--border); padding:4rem 0; text-align:center; }
+    .cta-banner h2 { font-family:'Syne',sans-serif; font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; margin-bottom:0.75rem; }
+    .cta-banner p  { font-size:0.95rem; color:var(--white-70); margin-bottom:1.75rem; }
+    .cta-buttons   { display:flex; align-items:center; justify-content:center; gap:0.85rem; flex-wrap:wrap; }
+    .btn-primary   { display:inline-flex; align-items:center; gap:0.5rem; padding:0.85rem 1.75rem; background:var(--orange); color:var(--white); font-size:0.92rem; font-weight:500; border-radius:50px; transition:background 0.2s,transform 0.2s; box-shadow:0 4px 20px var(--orange-glow); }
+    .btn-primary:hover { background:#FF8C5A; transform:translateY(-2px); }
+    .btn-ghost     { display:inline-flex; align-items:center; gap:0.5rem; padding:0.85rem 1.75rem; border:1px solid var(--border); color:var(--white-70); font-size:0.92rem; border-radius:50px; transition:all 0.2s; }
+    .btn-ghost:hover { border-color:rgba(255,255,255,0.3); color:var(--white); background:var(--white-10); }
+
+    /* ── Footer ── */
+    .footer { background:var(--black); border-top:1px solid var(--border); padding:2rem 0; text-align:center; }
+    .footer p { font-size:0.82rem; color:var(--white-40); }
+    .footer span { color:var(--orange); }
+
+    /* ── Responsive ── */
+    @media(max-width:860px){ .posts-grid{grid-template-columns:1fr;} }
+    @media(max-width:640px){ .nav-links,.nav-cta{display:none;} .hamburger{display:flex;} .mobile-nav{display:block;} .controls{flex-direction:column;align-items:flex-start;} .search-wrap{width:100%;} .hero-inner{flex-direction:column;} }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Help<span>Near</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="stories.html">Stories</a></li>
+                <li><a href="ngo-posts.html" class="active">NGO Posts</a></li>
+
+        <li><a href="getinvolved.html">Get Involved</a></li>
+      </ul>
+      <a href="ngo-register.html" class="nav-cta">Post a Need</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="index.html"><i class="fa fa-house"></i> Home</a></li>
+      <li><a href="explore.html"><i class="fa fa-magnifying-glass"></i> Explore</a></li>
+      <li><a href="stories.html"><i class="fa fa-heart"></i> Stories</a></li>
+            <li><a href="ngo-posts.html"><i class="fa fa-building"></i> NGO Posts</a></li>
+
+      <li><a href="getinvolved.html"><i class="fa fa-pen"></i> Get Involved</a></li>
+    </ul>
+    <a href="ngo-register.html" class="mobile-cta"><i class="fa fa-plus"></i> Post a Need</a>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="tag reveal"><i class="fa fa-building"></i> Verified NGOs</div>
+          <h1 class="reveal d1">NGO Needs &<br/>Volunteer Calls</h1>
+          <p class="reveal d2">Real NGOs posting real needs. Browse verified organizations looking for volunteers  and respond directly to the ones that speak to you.</p>
+        </div>
+        <a href="ngo-register.html" class="hero-cta reveal d3">
+          <i class="fa fa-plus"></i> Post Your NGO's Need
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls" style="padding-left:0;padding-right:0;">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;width:100%;">
+      <div class="search-wrap">
+        <i class="fa fa-magnifying-glass s-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search NGOs, cities, or cause…"/>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all"         onclick="setFilter(this,'all')"><i class="fa fa-th-large"></i> All</button>
+        <button class="filter-btn"        data-filter="food"        onclick="setFilter(this,'food')"><i class="fa fa-bowl-food"></i> Food</button>
+        <button class="filter-btn"        data-filter="environment" onclick="setFilter(this,'environment')"><i class="fa fa-leaf"></i> Environment</button>
+        <button class="filter-btn"        data-filter="elderly"     onclick="setFilter(this,'elderly')"><i class="fa fa-person-cane"></i> Elderly</button>
+        <button class="filter-btn"        data-filter="education"   onclick="setFilter(this,'education')"><i class="fa fa-book-open"></i> Education</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Posts -->
+  <section class="posts-section">
+    <div class="container">
+      <div class="results-info"><p>Showing <strong id="countNum">0</strong> NGO posts</p></div>
+      <div class="posts-grid" style="margin-top:1.5rem;" id="postsGrid">
+        <div class="no-results" id="noResults">
+          <i class="fa fa-magnifying-glass"></i>
+          <h3>No posts found</h3>
+          <p>Try a different keyword or reset filters.</p>
+          <button onclick="resetAll()">Clear Filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="reveal">Are you an NGO with a need?</h2>
+      <p class="reveal d1">Post your volunteer requirement in minutes and reach hundreds of willing helpers through HelpNear.</p>
+      <div class="cta-buttons reveal d2">
+        <a href="ngo-register.html" class="btn-primary"><i class="fa fa-plus"></i> Post Your Need</a>
+        <a href="getinvolved.html"  class="btn-ghost"><i class="fa fa-heart"></i> Volunteer Instead</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 HelpNear. Built with <span>♥</span> for communities everywhere.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── Navbar ──────────────────────────────────────────────────
+    const navbar=document.getElementById('navbar'),hamburger=document.getElementById('hamburger'),mobileNav=document.getElementById('mobileNav');
+    window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>10),{passive:true});
+    hamburger.addEventListener('click',()=>{const o=hamburger.classList.toggle('open');mobileNav.classList.toggle('open',o);});
+    mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');mobileNav.classList.remove('open');}));
+    document.addEventListener('click',e=>{if(!navbar.contains(e.target)&&!mobileNav.contains(e.target)){hamburger.classList.remove('open');mobileNav.classList.remove('open');}});
+
+    // ── Scroll reveal ───────────────────────────────────────────
+    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});},{threshold:0.1});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+    // ── Config ──────────────────────────────────────────────────
+    const catConfig={food:{label:'Food Aid',icon:'fa-bowl-food'},environment:{label:'Environment',icon:'fa-leaf'},elderly:{label:'Elderly Care',icon:'fa-person-cane'},education:{label:'Education',icon:'fa-book-open'}};
+    const urgencyConfig={high:{label:'Urgent',icon:'fa-fire'},medium:{label:'Moderate',icon:'fa-clock'},low:{label:'Open',icon:'fa-check-circle'}};
+
+    // ── Inline NGO data (also reads from localStorage for new submissions) ──
+    const BASE_DATA = [
+      { id:1, ngoName:"Rizq Foundation", registrationNumber:"NGO-2019-04821", contactPerson:"Fatima Malik", email:"fatima@rizqfoundation.org", city:"Karachi", category:"food", title:"Emergency Ration Packs for 200 Flood-Affected Families", volunteersNeeded:25, urgency:"high", date:"Starting this Saturday", description:"Following recent flooding in the outskirts of Karachi, over 200 families have been displaced and are in urgent need of food ration packs. We require volunteers to help us sort incoming donations, pack ration bags, and assist with distribution at two camps.", tasks:["Sort and pack donated food items","Load and unload supply vehicles","Distribute ration packs at camps","Register families and maintain count"], verified:true, postedDate:"2026-05-10" },
+      { id:2, ngoName:"Green Earth Pakistan", registrationNumber:"NGO-2017-03315", contactPerson:"Usman Tariq", email:"usman@greenearth.pk", city:"Lahore", category:"environment", title:"Plant 1000 Trees Across Lahore This Month", volunteersNeeded:60, urgency:"medium", date:"Every weekend this month", description:"Green Earth Pakistan is running its annual tree plantation campaign across 6 locations in Lahore. We need energetic volunteers to help us plant 1000 native trees this month. All tools and saplings are provided.", tasks:["Dig planting holes at assigned locations","Plant and water saplings","Label trees with species tags","Clean up after each session"], verified:true, postedDate:"2026-05-08" },
+      { id:3, ngoName:"Umang Elderly Care Trust", registrationNumber:"NGO-2020-07743", contactPerson:"Dr. Sana Hussain", email:"sana@umangcare.org", city:"Islamabad", category:"elderly", title:"Weekend Companions Needed for 40 Isolated Seniors", volunteersNeeded:15, urgency:"high", date:"Every Saturday & Sunday", description:"Umang Elderly Care Trust runs a residential facility for 40 senior citizens in Islamabad, many of whom have no family visitors. We urgently need warm, patient volunteers to spend time with residents.", tasks:["Spend 2 hours with assigned residents","Organize group activities","Assist staff with meal service","Write brief visit notes"], verified:true, postedDate:"2026-05-12" },
+      { id:4, ngoName:"Taleemi Umeed", registrationNumber:"NGO-2018-05562", contactPerson:"Ahmed Raza", email:"ahmed@taleemiuumeed.org", city:"Faisalabad", category:"education", title:"Tutors Needed for 80 Underprivileged Children", volunteersNeeded:20, urgency:"medium", date:"Monday to Friday, 4PM–6PM", description:"Taleemi Umeed runs a free school for 80 children from low-income families in Faisalabad. We urgently need volunteer tutors for Math, English, Science, and Urdu.", tasks:["Teach or assist in assigned subject sessions","Review and mark student homework","Track student progress weekly","Attend monthly volunteer meeting"], verified:true, postedDate:"2026-05-09" },
+      { id:5, ngoName:"Aghosh Child Welfare", registrationNumber:"NGO-2015-01198", contactPerson:"Zara Baig", email:"zara@aghosh.org.pk", city:"Karachi", category:"education", title:"Book Collectors Needed Library for 3 Schools", volunteersNeeded:10, urgency:"low", date:"Flexible — This Month", description:"Aghosh Child Welfare is setting up reading corners in 3 under-resourced schools in Karachi. We need volunteers to help collect used books, sort them, and help set up the library shelves.", tasks:["Manage donation collection point","Sort books by reading level","Pack and transport books to schools","Help arrange library shelves"], verified:false, postedDate:"2026-05-14" }
+    ];
+
+    // Merge with any NGO submissions saved in localStorage
+    function getAllData() {
+      const saved = JSON.parse(localStorage.getItem('ngo_submissions') || '[]');
+      return [...BASE_DATA, ...saved];
+    }
+
+    let allData = getAllData();
+    let activeFilter = 'all';
+
+    // ── Build card HTML ─────────────────────────────────────────
+    function buildCard(item, delay) {
+      const cat     = catConfig[item.category]    || catConfig.food;
+      const urgency = urgencyConfig[item.urgency] || urgencyConfig.low;
+      const initials = item.ngoName.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+      const tasksHTML = (item.tasks||[]).slice(0,3).map(t=>`
+        <div class="task-row"><i class="fa fa-circle-check"></i> ${t}</div>`).join('');
+      const verifiedHTML = item.verified
+        ? `<span class="verified-badge"><i class="fa fa-check"></i> Verified</span>` : '';
+      const dateFormatted = new Date(item.postedDate).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+      return `
+        <div class="ngo-card" style="animation-delay:${delay}s">
+          <div class="card-top">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <div class="ngo-avatar">${initials}</div>
+              <div class="ngo-info">
+                <h4>${item.ngoName} ${verifiedHTML}</h4>
+                <p><i class="fa fa-map-marker-alt" style="color:var(--orange);font-size:0.65rem;margin-right:3px"></i>${item.city} &nbsp;·&nbsp; ${item.registrationNumber}</p>
+              </div>
+            </div>
+            <span class="urgency-badge ${item.urgency}"><i class="fa ${urgency.icon}"></i>${urgency.label}</span>
+          </div>
+
+          <span class="cat-tag ${item.category}"><i class="fa ${cat.icon}"></i> ${cat.label}</span>
+
+          <h3 class="post-title">${item.title}</h3>
+          <p class="post-desc">${item.description}</p>
+
+          <div class="card-meta">
+            <span class="meta-item"><i class="fa fa-calendar"></i>${item.date}</span>
+            <span class="meta-item"><i class="fa fa-user"></i>${item.contactPerson}</span>
+          </div>
+
+          <div class="volunteers-pill">
+            <span class="pulse"></span>
+            <i class="fa fa-users"></i> ${item.volunteersNeeded} volunteers needed
+          </div>
+
+          ${tasksHTML ? `<div class="tasks-preview">${tasksHTML}</div>` : ''}
+
+          <div class="card-footer">
+            <span class="posted-date"><i class="fa fa-clock" style="margin-right:4px"></i>Posted ${dateFormatted}</span>
+            <a href="mailto:${item.email}" class="contact-btn">
+              <i class="fa fa-envelope"></i> Contact NGO
+            </a>
+          </div>
+        </div>`;
+    }
+
+    // ── Render ──────────────────────────────────────────────────
+    function renderPosts(list) {
+      const grid    = document.getElementById('postsGrid');
+      const noRes   = document.getElementById('noResults');
+      const countEl = document.getElementById('countNum');
+      countEl.textContent = list.length;
+      if (list.length === 0) { grid.innerHTML=''; grid.appendChild(noRes); noRes.style.display='flex'; return; }
+      noRes.style.display = 'none';
+      grid.innerHTML = list.map((item,i) => buildCard(item, i*0.07)).join('');
+      grid.appendChild(noRes);
+    }
+
+    // ── Filter logic ────────────────────────────────────────────
+    function filterLogic() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      return allData.filter(item => {
+        const matchCat = activeFilter==='all' || item.category===activeFilter;
+        const matchQ   = !q || item.title.toLowerCase().includes(q) || item.ngoName.toLowerCase().includes(q) || item.city.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+    }
+
+    function setFilter(btn, filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPosts(filterLogic());
+    }
+
+    function resetAll() {
+      document.getElementById('searchInput').value = '';
+      activeFilter = 'all';
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      document.querySelector('[data-filter="all"]').classList.add('active');
+      renderPosts(filterLogic());
+    }
+
+    document.getElementById('searchInput').addEventListener('input', () => renderPosts(filterLogic()));
+
+    // ── Boot ────────────────────────────────────────────────────
+    renderPosts(allData);
+  </script>
+</body>
+</html>
